@@ -296,30 +296,33 @@ def build_revision(rev: int = 3) -> dict:
     bot_feature.Label = "CKB_119b"
     bot_feature.Shape = ext_bot
 
-    # Step 9: Insert CardKB ATMega8A reference hardware model
-    log_step(9, "Hardware Reference Import", "Loading M5Stack CardKB ATMega8A.step")
-    temp_doc = App.newDocument("TempHardware")
-    Import.insert(STEP_CARDKB, temp_doc.Name)
-    temp_doc.recompute()
+    # Step 9: Insert CardKB ATMega8A reference hardware model (optional)
+    if os.path.exists(STEP_CARDKB):
+        log_step(9, "Hardware Reference Import", "Loading M5Stack CardKB ATMega8A.step")
+        temp_doc = App.newDocument("TempHardware")
+        Import.insert(STEP_CARDKB, temp_doc.Name)
+        temp_doc.recompute()
 
-    hw_solids = []
-    for obj in temp_doc.Objects:
-        if hasattr(obj, "Shape") and obj.Shape.Solids:
-            hw_solids.extend(obj.Shape.Solids)
+        hw_solids = []
+        for obj in temp_doc.Objects:
+            if hasattr(obj, "Shape") and obj.Shape.Solids:
+                hw_solids.extend(obj.Shape.Solids)
 
-    hw_compound = Part.Compound(hw_solids)
-    cardkb_obj = doc_out.addObject("Part::Feature", "CardKB_STEP")
-    cardkb_obj.Label = "CardKB_STEP"
-    cardkb_obj.Shape = hw_compound
+        hw_compound = Part.Compound(hw_solids)
+        cardkb_obj = doc_out.addObject("Part::Feature", "CardKB_STEP")
+        cardkb_obj.Label = "CardKB_STEP"
+        cardkb_obj.Shape = hw_compound
 
-    if rev == 2:
-        cardkb_obj.Placement = App.Placement(App.Vector(7.94, 13.50, -4.30), App.Rotation(App.Vector(0, 0, 1), 0))
+        if rev == 2:
+            cardkb_obj.Placement = App.Placement(App.Vector(7.94, 13.50, -4.30), App.Rotation(App.Vector(0, 0, 1), 0))
+        else:
+            # Rev 3: PCB centered at (8.00, 13.00), raised in blue W/Z axis to Z = -3.80 mm
+            # Grove connector base sits flush on bottom frame cutout sill at Z = -2.80 mm
+            cardkb_obj.Placement = App.Placement(App.Vector(8.00, 13.00, -3.80), App.Rotation(App.Vector(0, 0, 1), 0))
+
+        App.closeDocument(temp_doc.Name)
     else:
-        # Rev 3: PCB centered at (8.00, 13.00), raised in blue W/Z axis to Z = -3.80 mm
-        # Grove connector base sits flush on bottom frame cutout sill at Z = -2.80 mm
-        cardkb_obj.Placement = App.Placement(App.Vector(8.00, 13.00, -3.80), App.Rotation(App.Vector(0, 0, 1), 0))
-
-    App.closeDocument(temp_doc.Name)
+        log_step(9, "Hardware Reference Import (SKIPPED)", f"Reference model not found at {STEP_CARDKB}; skipping hardware clash reference insertion")
     doc_out.recompute()
 
     # Step 10: Save assembly document
@@ -418,7 +421,7 @@ def split_and_export_rev4(shape, ext_bot, output_dir: str = SCRIPT_DIR) -> dict:
     doc_t.recompute()
     doc_t.saveAs(fcstd_t)
     Part.export([feat_t], step_t)
-    mesh_t = MeshPart.meshFromShape(shape, LinearDeflection=0.01, AngularDeflection=0.1)
+    mesh_t = MeshPart.meshFromShape(shape.copy(), LinearDeflection=0.01, AngularDeflection=0.1)
     mesh_t.write(stl_t)
     App.closeDocument(doc_t.Name)
 
@@ -433,7 +436,7 @@ def split_and_export_rev4(shape, ext_bot, output_dir: str = SCRIPT_DIR) -> dict:
     doc_b.recompute()
     doc_b.saveAs(fcstd_b)
     Part.export([feat_b], step_b)
-    mesh_b = MeshPart.meshFromShape(ext_bot, LinearDeflection=0.01, AngularDeflection=0.1)
+    mesh_b = MeshPart.meshFromShape(ext_bot.copy(), LinearDeflection=0.01, AngularDeflection=0.1)
     mesh_b.write(stl_b)
     App.closeDocument(doc_b.Name)
 
@@ -458,12 +461,33 @@ def split_and_export_rev4(shape, ext_bot, output_dir: str = SCRIPT_DIR) -> dict:
     com_diff_t = (shape.CenterOfMass - s_re_t.CenterOfMass).Length
     com_diff_b = (ext_bot.CenterOfMass - s_re_b.CenterOfMass).Length
 
+    bb_diff_t = max(
+        abs(shape.BoundBox.XMin - s_re_t.BoundBox.XMin),
+        abs(shape.BoundBox.XMax - s_re_t.BoundBox.XMax),
+        abs(shape.BoundBox.YMin - s_re_t.BoundBox.YMin),
+        abs(shape.BoundBox.YMax - s_re_t.BoundBox.YMax),
+        abs(shape.BoundBox.ZMin - s_re_t.BoundBox.ZMin),
+        abs(shape.BoundBox.ZMax - s_re_t.BoundBox.ZMax),
+    )
+    bb_diff_b = max(
+        abs(ext_bot.BoundBox.XMin - s_re_b.BoundBox.XMin),
+        abs(ext_bot.BoundBox.XMax - s_re_b.BoundBox.XMax),
+        abs(ext_bot.BoundBox.YMin - s_re_b.BoundBox.YMin),
+        abs(ext_bot.BoundBox.YMax - s_re_b.BoundBox.YMax),
+        abs(ext_bot.BoundBox.ZMin - s_re_b.BoundBox.ZMin),
+        abs(ext_bot.BoundBox.ZMax - s_re_b.BoundBox.ZMax),
+    )
+
     assert len(s_re_t.Faces) == len(shape.Faces)
     assert len(s_re_t.Edges) == len(shape.Edges)
     assert len(s_re_t.Vertexes) == len(shape.Vertexes)
     assert len(s_re_b.Faces) == len(ext_bot.Faces)
     assert len(s_re_b.Edges) == len(ext_bot.Edges)
     assert len(s_re_b.Vertexes) == len(ext_bot.Vertexes)
+    assert vol_diff_t < 0.01, f"Top volume diff exceeds stated tolerance (0.01 mm³ / 0.0002% B-Rep evaluation delta): {vol_diff_t}"
+    assert vol_diff_b < 1e-4, f"Bot volume diff exceeds 1e-4 mm³: {vol_diff_b}"
+    assert bb_diff_t < 1e-4, f"Top bbox diff exceeds 1e-4 mm: {bb_diff_t}"
+    assert bb_diff_b < 1e-4, f"Bot bbox diff exceeds 1e-4 mm: {bb_diff_b}"
     assert com_diff_t < 1e-4, f"Top COM diff exceeds 1e-4 mm: {com_diff_t}"
     assert com_diff_b < 1e-4, f"Bot COM diff exceeds 1e-4 mm: {com_diff_b}"
 

@@ -7,17 +7,16 @@ This project incorporates third-party models and reference assets:
 - **Creator**: n602 ([@n602](https://www.thingiverse.com/n602), [@n602_NA](https://x.com/n602_NA))
 - **Source**: [Thingiverse Thing 3359571 - Frame and Key-top for M5Stack CardKB](https://www.thingiverse.com/thing:3359571) *(Unverifiable via automated bot check due to HTTP 403 / Cloudflare challenge; confirmed by upstream creator n602 via tweet; operator confirmation requested in browser)*
 - **License**: Creative Commons Attribution-ShareAlike 4.0 International ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/))
-- **Assets**: `./3D Models/CardKB Case/CKB_119/CKB_119b.stl`, `./3D Models/CardKB Case/CKB_119/CKB_119_.stp`, `./3D Models/CardKB Case/CKB_119t/CKB_119t_.stl`
+- **Tracked Asset**: `./3D Models/CardKB Case/CKB_119/CKB_119_.stp` (original upstream STEP CAD model; SHA-256: `bb4c78bdfa2a926b1718452057bd2b1cdfdcbfef358dd7172a11c553d0fb3b04`)
+- **Untracked Reference Files (not distributed)**: `./3D Models/CardKB Case/CKB_119/CKB_119b.stl` (not distributed), `./3D Models/CardKB Case/CKB_119t/CKB_119t_.stl` (not distributed)
 - **Description**: 3D-printable bottom frame tray (`CKB_119b`) and integral flexible key-top layer (`CKB_119t`) for M5Stack CardKB. Upstream reference and base geometry.
 
 ## M5Stack CardKB ATMega8A STEP Model
 
 - **Creator**: Jason Febbraro
 - **Source**: [GrabCAD Library - M5Stack CardKB ATMega8A](https://grabcad.com/library/m5stack-cardkb-atmega8a-1) *(Unverifiable via automated bot check due to HTTP 403 / CloudFront)*
-- **Asset**: `./3D Models/CardKB Case/Model/M5Stack CardKB ATMega8A.step`
-- **Description**: Detailed 3D CAD STEP model of the M5Stack CardKB ATMega8A unit.
+- **Status in Repository**: Used privately as a dimensional reference; not distributed. The STEP file has never been committed to git history, is not listed as an asset of this repository, and is excluded from all public distribution packages and releases.
 - **Redistribution & Usage Terms**: Under GrabCAD Terms of Use ([grabcad.com/terms](https://grabcad.com/terms) - unverifiable via bot due to HTTP 403), GrabCAD Library submissions are licensed to users for personal, internal, and non-commercial reference use only. Public redistribution is not permitted, and commercial exploitation requires explicit permission from the original creator.
-- **Status in Repository**: Used privately as a dimensional reference only; not redistributed. The STEP file has never been committed to git history and is excluded from all public distribution packages and releases.
 - **Reference Options**:
     1. Obtain explicit redistribution permission from creator Jason Febbraro.
     2. Create an original CAD reference model from physical caliper measurements and M5Stack's published technical dimensional drawings.
@@ -44,15 +43,15 @@ The following models and distributions are derived from upstream Creative Common
 
 ### Enclosure Lineage (CKB_119)
 
-Older revisions `CKB_119-lyra-rev0.FCStd` and `CKB_119-lyra-rev1.FCStd` served as intermediate exploratory steps in analytical solid extraction and clearance evaluation.
+Older exploratory revisions (`CKB_119-lyra-rev0.FCStd` through `rev4.FCStd`) are intermediate work files and are not distributed in repository releases.
 
 | Derivative File | Derived From | License | Modification Summary (Details: [`docs/dev/ai/reproducibility/3d-models.md`](dev/ai/reproducibility/3d-models.md)) |
 | --- | --- | --- | --- |
-| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev2.FCStd` | `CKB_119_.stp`, `CKB_119b.stl` (n602) | CC BY-SA 4.0 | Clover modifier keys (4.0mm), shaved modifier corridors (X=41.40mm), widened perimeter wall (+2.00mm). |
-| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev3.FCStd` | `CKB_119_.stp`, `CKB_119b.stl` (n602) | CC BY-SA 4.0 | Reverted modifiers, flush Grove connector opening, excised inter-key teeth. |
-| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4.FCStd` | `CKB_119_.stp`, `CKB_119b.stl` (n602) | CC BY-SA 4.0 | Corrected mating orientation, zero clash (0.0000 mm³ interference volume) between key-top and tray. |
-| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.FCStd`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.step`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.stl` | `CKB_119b.stl`, `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Bottom enclosure tray split: +2.00 mm right wall expansion, healed corner chamfer notches, M2 mounting features. |
-| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.FCStd`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.step`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.stl` | `CKB_119t_.stl`, `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Flexible living-hinge key-top plate split: Row 0 ceiling flattened (Y=24.80mm), inter-key teeth excised. |
+| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev2.FCStd` *(not distributed)* | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Clover modifier keys (4.0mm), shaved modifier corridors (X=41.40mm), widened perimeter wall (+2.00mm). |
+| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev3.FCStd` *(not distributed)* | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Reverted modifiers, flush Grove connector opening, excised inter-key teeth. |
+| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4.FCStd` *(not distributed)* | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Corrected mating orientation, zero clash (0.0000 mm³ interference volume) between key-top and tray. |
+| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.FCStd`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.step`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.stl` | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Bottom enclosure tray: geometry is UNCHANGED from n602's bottom frame (`Part__Feature`), only translated/rotated into assembly coordinates. |
+| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.FCStd`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.step`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.stl` | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Flexible living-hinge key-top plate: jailbar removal across Rows 0–3, key window-corner squaring, Row 0 ceiling flattened (Y=24.80mm), inter-key teeth excised. |
 
 ### Thingiverse Remix Publication
 
@@ -80,7 +79,7 @@ I ([@whi_nyaan](https://x.com/whi_nyaan)) replied to [n602](https://x.com/n602_N
 
 ## Artwork by Cess (historical)
 
-Art by Cess_.2 (https://www.facebook.com/Cesstwo44) was included in earlier versions with the artist's permission as relayed by Lyra; it was removed from the current tree in commit `<sha>`; earlier versions that contain it remain the artist's work and are not covered by this repository's license.
+Art by Cess_.2 (https://www.facebook.com/Cesstwo44) was included in earlier versions with the artist's permission as relayed by Lyra; it was removed from the current tree in commit `8afee37`; earlier versions that contain it remain the artist's work and are not covered by this repository's license.
 
 ---
 
