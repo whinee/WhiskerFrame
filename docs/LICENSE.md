@@ -1,29 +1,26 @@
-# The MIT License (MIT)
+# Project Licensing
 
-Permission is hereby granted, free of charge, to any person
-obtaining a copy of this software and associated documentation
-files (the “Software”), to deal in the Software without
-restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following
-conditions:
+This repository uses a multi-license structure based on asset type and path.
 
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
+## Code, Scripts, and Technical Documentation
+- **Commits up to and including `82ebe23098aca6d0066bdba1f676ed112b250518`**: Licensed under the [MIT License](licenses/MIT.txt).
+- **Commits after `82ebe23098aca6d0066bdba1f676ed112b250518`**: Licensed under the GNU Affero General Public License v3.0 or later ([AGPL-3.0-or-later](../LICENSE)).
 
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
-OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+## 3D Models
+
+### M5Stack CardKB Enclosure (`3D Models/CardKB Case/`)
+- Licensed under the Creative Commons Attribution-ShareAlike 4.0 International License ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+- Derivative works of the upstream CC BY-SA 4.0 design by n602 (Thingiverse Thing 3359571); **not** covered by AGPL-3.0. Attribution details in [`docs/NOTICE.md`](NOTICE.md).
+
+### THQWGD001C 1U Wheel Encoder with Tactile Button (`3D Models/THQWGD001C/`)
+- CC BY 4.0, (c) Taro Hayashi, source github.com/Taro-Hayashi/THQWGD001, attribution details in docs/NOTICE.md. Not AGPL, not BY-SA.
+
+## Artistic Assets (`assets/`)
+- **Cess Artwork (`assets/images/cess/`)**: Proprietary to the artist, Cess. Non-commercial redistribution terms documented in [`assets/images/cess/README.md`](../assets/images/cess/README.md). Excluded from MIT and AGPL.
+- **Original Placeholder Icon (`assets/images/icon.png`)**: Original asset created for WhiskerFrame; licensing is to be decided (TBD by repository maintainer). Excluded from AGPL-3.0 pending maintainer decision.
 
 ---
 
-## Excluded Assets
+## Third-Party Notices & Attribution
 
-The software license above applies to the source code, scripts, configuration templates, and technical documentation in this repository.
-It does **NOT** apply to the artistic assets located under `assets/images/cess/`. All artwork in `assets/images/cess/` is owned by the artist, Cess, and is subject to the separate non-commercial redistribution terms documented in [`assets/images/cess/README.md`](../assets/images/cess/README.md).
+For full attribution of upstream models, authors, sources, and detailed license notices, see [`docs/NOTICE.md`](NOTICE.md).
