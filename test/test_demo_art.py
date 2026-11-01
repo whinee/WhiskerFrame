@@ -516,7 +516,7 @@ class TestDemoCLIIntegration(unittest.TestCase):
 
         self.assertEqual(code, 0)
         output = stdout_buf.getvalue()
-        self.assertIn("Rendered 'lyra-doodle-transparent.png'", output)
+        self.assertIn("Rendered 'lyra-icon-32.png'", output)
         self.assertIn("320x240", output)
 
     def test_demo_art_invalid_path_fails(self) -> None:

@@ -344,10 +344,9 @@ wf demo art market --dry-run
 ```
 
 ### Artwork Catalog Aliases
-- `market`:
-  `Lyra and Dreanne Christmas Night Market.png`
-- `doodle`: `lyra-doodle-transparent.png`
-- `cess/original`: `lyra-doodle-original.png`
+- `icon` / `placeholder`: `lyra-icon-32.png`
+- `doodle`: `lyra-icon-32.png`
+- `market`: `lyra-icon-32.png`
 - `splash/reboot`: `goodbye-reboot-preview.png`
 - `splash/shutdown`: `goodbye-shutdown-preview.png`
 

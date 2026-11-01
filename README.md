@@ -9,5 +9,4 @@ WhiskerFrame is an open-source, dual-core cyberdeck pairing a Raspberry Pi Zero 
 ### Asset Licensing & Exclusion Notice
 
 Source code, hardware configuration templates, and documentation are provided under the GNU Affero General Public License v3.0 or later (commits prior to boundary commit `82ebe23` are under MIT; see [`docs/LICENSE.md`](docs/LICENSE.md)).
-**Artistic assets located under `assets/images/cess/` are explicitly excluded from the code license.**
-All artwork in `assets/images/cess/` is proprietary to the artist, Cess, and is subject to the specific non-commercial redistribution terms documented in [`assets/images/cess/README.md`](assets/images/cess/README.md).
+Historical Cess artwork previously located under `assets/images/cess/` was removed from the tree; see [`docs/NOTICE.md`](docs/NOTICE.md#artwork-by-cess-historical) for historical attribution.

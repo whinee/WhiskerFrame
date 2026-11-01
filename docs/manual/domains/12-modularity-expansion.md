@@ -31,13 +31,13 @@ The Modularity, Expansion & Licensing domain defines the electrical expansion bu
 - **Rationale:** Adopting established industry connectors enables plug-and-play compatibility with hundreds of existing sensor breakouts without custom backplane engineering.
 - **Traceability:** Section 10.08, Section 11.03, Section 11.10, `DEC-W23`.
 
-### REQ-LIC-01 [v0]: Non-Commercial Community Artwork
-- **Requirement:** Third-party artistic assets in `assets/images/cess/` MAY be distributed in the public git repository under the artist's explicit personal, non-commercial permission grant (dated 2026-10-15). Commercial redistribution and unauthorized derivative modifications remain strictly prohibited.
-- **Rationale:** Respects artist copyright while enabling rich visual personality in open-source builds.
+### REQ-LIC-01 [v0]: Original Placeholder Artwork
+- **Requirement:** Historical third-party artwork was removed from HEAD. WhiskerFrame uses original placeholder artwork (`assets/images/lyra/lyra-icon-32.png`), free of third-party licensing dependencies.
+- **Rationale:** Ensures clean IP provenance without third-party licensing ambiguities.
 - **Traceability:** Section A.12, Section C-01, `DEC-W28`.
 
 ### REQ-LIC-02 [v2+]: Commercial Artwork Licensing Transition
-- **Requirement:** Artwork under `assets/images/cess/` MUST NOT ship in commercial hardware kits or commercial sales. For any `v2+` commercial kit release, replacement bespoke artwork MUST be procured or formal commercial licensing terms executed with the artist prior to sale.
+- **Requirement:** Any future artwork additions for commercial hardware kits or sales MUST be original or have formal commercial licensing terms executed prior to release.
 - **Rationale:** Prevents legal liability and copyright infringement in commercial production.
 - **Traceability:** Section C-01, `DEC-W28`.
 
@@ -64,13 +64,11 @@ All devices appear instantly on `/dev/i2c-1` and are discoverable via `i2cdetect
 The internal Terminus FE1.1s USB 2.0 hub isolates high-draw external peripherals:
 - High current transients from the ZTE MF833V LTE cellular modem are buffered by a 470 $\mu\text{F}$ solid tantalum decoupling capacitor on the 5V USB rail, preventing brownouts of the Pi Zero 2W core.
 
-### 3.3 Artwork Distribution & Licensing Registry
-- Location: `assets/images/cess/`
+### 3.3 Artwork Registry
+- Location: `assets/images/lyra/`
 - Contents:
-  - `Lyra and Dreanne Christmas Night Market.png` (Source master, 11 MB)
-  - `Lyra and Dreanne Christmas Night Market.rgb565` (Pre-converted 320x240 binary, 153,600 bytes)
-  - `doodle.rgb565` (128x128 cat doodle, 32,768 bytes)
-- Terms: Personal, non-commercial permission grant by artist Cess. Explicitly tagged under `REQ-LIC-01`.
+  - `lyra-icon-32.png` (32x32 solid blurple placeholder icon, `#191a28`)
+- Historical third-party attributions: documented in `docs/NOTICE.md`.
 
 ---
 

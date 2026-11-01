@@ -16,8 +16,8 @@ This repository uses a multi-license structure based on asset type and path.
 - CC BY 4.0, (c) Taro Hayashi, source github.com/Taro-Hayashi/THQWGD001, attribution details in docs/NOTICE.md. Not AGPL, not BY-SA.
 
 ## Artistic Assets (`assets/`)
-- **Cess Artwork (`assets/images/cess/`)**: Proprietary to the artist, Cess. Non-commercial redistribution terms documented in [`assets/images/cess/README.md`](../assets/images/cess/README.md). Excluded from MIT and AGPL.
-- **Original Placeholder Icon (`assets/images/icon.png`)**: Original asset created for WhiskerFrame; licensing is to be decided (TBD by repository maintainer). Excluded from AGPL-3.0 pending maintainer decision.
+- **Artwork by Cess (historical)**: Artwork formerly located under `assets/images/cess/` was removed from the tree at HEAD. Earlier versions containing it remain the artist's work and are excluded from MIT and AGPL. See [`docs/NOTICE.md`](NOTICE.md#artwork-by-cess-historical) for historical attribution.
+- **Original Placeholder Icon (`assets/images/lyra/lyra-icon-32.png`)**: Original asset created for WhiskerFrame; licensing is to be decided (TBD by repository maintainer). Excluded from AGPL-3.0 pending maintainer decision.
 
 ---
 

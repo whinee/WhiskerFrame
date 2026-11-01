@@ -483,10 +483,9 @@ docs/dev/spec-interview-archives/
 
 # Derived art and screen build outputs (unmodified originals and scripts stay in repo)
 *.rgb565
-assets/images/cess/*.rgb565
-assets/images/cess/*-derived.*
-assets/images/cess/*-preview.*
-assets/images/cess/*-composite.*
+assets/images/lyra/*-derived.*
+assets/images/lyra/*-preview.*
+assets/images/lyra/*-composite.*
 assets/images/*-preview.*
 assets/images/goodbye*
 

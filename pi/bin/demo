@@ -72,11 +72,10 @@ DEFAULT_SERIAL_PORTS: tuple[str, ...] = (
 )
 
 ART_SHORT_NAMES: dict[str, str] = {
-    "market": "assets/images/cess/Lyra and Dreanne Christmas Night Market.png",
-    "doodle": "assets/images/cess/lyra-doodle-transparent.png",
-    "cess/market": "assets/images/cess/Lyra and Dreanne Christmas Night Market.png",
-    "cess/doodle": "assets/images/cess/lyra-doodle-transparent.png",
-    "cess/original": "assets/images/cess/lyra-doodle-original.png",
+    "icon": "assets/images/lyra/lyra-icon-32.png",
+    "placeholder": "assets/images/lyra/lyra-icon-32.png",
+    "doodle": "assets/images/lyra/lyra-icon-32.png",
+    "market": "assets/images/lyra/lyra-icon-32.png",
     "splash/reboot": "assets/images/goodbye-reboot-preview.png",
     "splash/shutdown": "assets/images/goodbye-shutdown-preview.png",
     "goodbye/reboot": "assets/images/goodbye-reboot-preview.png",
@@ -98,7 +97,7 @@ def resolve_safe_image_path(
     - Path must reside strictly within the canonical workspace root.
     - Directory traversal via '../', absolute path escaping, or symlink breakouts
       raise PermissionError or ValueError.
-    - Resolves shorthand aliases (e.g. 'doodle', 'cess/market') and relative assets.
+    - Resolves shorthand aliases (e.g. 'doodle', 'icon') and relative assets.
     - Verified against real file existence; raises FileNotFoundError if missing.
     """
     raw_str = str(image_path).strip()
@@ -123,7 +122,7 @@ def resolve_safe_image_path(
         else:
             cand1 = root / path_obj
             cand2 = root / "assets" / "images" / path_obj
-            cand3 = root / "assets" / "images" / "cess" / path_obj
+            cand3 = root / "assets" / "images" / "lyra" / path_obj
             if cand1.is_file():
                 target = cand1
             elif cand2.is_file():

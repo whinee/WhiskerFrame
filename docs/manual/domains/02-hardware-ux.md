@@ -74,7 +74,7 @@ Located at `assets/themes/piiiiink-a11y.json` and loaded via `pi/terminal/theme.
 - **High-Contrast Sunlight Theme:** `assets/themes/mono-high-contrast.json` provides an inverted monochrome palette (`#000000` on `#FFFFFF`, achieving 21.0:1 contrast) for direct sunlight readability.
 
 ### 3.2 Boot Splash Pipeline (`pi/terminal/splash.py`)
-1. Pre-converted 320x240 RGB565 binary image (`assets/images/cess/Lyra and Dreanne Christmas Night Market.rgb565`, 153,600 bytes).
+1. Pre-converted 320x240 RGB565 binary image (configured via `terminal.splash.rgb565`, 153,600 bytes).
 2. Transmitted via `whiskerframe.transport.SerialTransport` using opcode `0x05 DRAW_IMAGE` in 1,280-byte scanline chunks (2 rows per chunk).
 3. Holds for 3.0 seconds via `time.sleep(3.0)`.
 4. Fully wiped using a whole-panel `DRAW_RECT` (`0x02`) in blurple before rendering the login view (`pi/terminal/login_view.py`), eliminating visual artifacts.

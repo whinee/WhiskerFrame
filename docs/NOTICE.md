@@ -78,6 +78,10 @@ I ([@whi_nyaan](https://x.com/whi_nyaan)) replied to [n602](https://x.com/n602_N
 | [#3](https://x.com/n602_NA/status/2078440058525499715)  |    [n602](https://x.com/n602_NA)     |              初めまして そのthingに興味を持って頂き、有難うございます。 それには CC BY-SA 4.0 ライセンス が設定されていますので、BY/SAの義務を負えば、改編も商業利用も可能です。 そういった理由から、私は、ライセンス変更については不要なのではないか、と考えています。 (続く)               | Nice to meet you. Thank you for your interest in that thing. It is governed by the CC BY-SA 4.0 license, so as long as you fulfill the BY/SA obligations, modifications and commercial use are permitted. For that reason, I think a license change is probably unnecessary. (continued) |
 | [#4](https://x.com/n602_NA/status/2078440061327315187)  |    [n602](https://x.com/n602_NA)     |                             DMについてですが、私が普段Xをあまり使っておらず、また、個別のやり取りをするのが苦手なため、今回はご遠慮させて下さい。 ご期待に沿えず、申し訳ありません。 では、リミックスを楽しんで下さい！                              |                         As for DMs, I don't use X very much on a regular basis, and I'm not good at one-on-one exchanges, so I'll pass on that this time. I'm sorry I can't meet your expectations. Well then, please enjoy remixing!                          |
 
+## Artwork by Cess (historical)
+
+Art by Cess_.2 (https://www.facebook.com/Cesstwo44) was included in earlier versions with the artist's permission as relayed by Lyra; it was removed from the current tree in commit `<sha>`; earlier versions that contain it remain the artist's work and are not covered by this repository's license.
+
 ---
 
 ## License Boundary

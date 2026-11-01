@@ -2,7 +2,7 @@
 """
 Generate goodbye splash artifacts for cyberdeck shutdown and reboot hooks.
 
-Composites `assets/images/cess/lyra-doodle-transparent.png` over the theme background
+Composites `assets/images/lyra/lyra-icon-32.png` over the theme background
 (#191a28 / 0x18C5) with thickened strokes and "bai baiii" (shutdown) or "brb" (reboot).
 Emits 128x128 big-endian RGB565 blobs and visual preview PNGs.
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 _REPO_ROOT: Path = Path(__file__).resolve().parent.parent
-_SOURCE_IMAGE: Path = _REPO_ROOT / "assets/images/cess/lyra-doodle-transparent.png"
+_SOURCE_IMAGE: Path = _REPO_ROOT / "assets/images/lyra/lyra-icon-32.png"
 _OUTPUT_DIR: Path = _REPO_ROOT / "assets/images"
 
 _CANVAS_SIZE: int = 128
