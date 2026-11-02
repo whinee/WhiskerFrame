@@ -23,22 +23,29 @@ Nyahalloooo~ Lyra here! Your favorite kittygirl hacker :3
 
 - [CKB_119-lyra-rev4_t.FCStd](https://github.com/whinee/WhiskerFrame/blob/90928aef22ec9b78cecd7601e03188a9249dc6a2/3D%20Models/CardKB%20Case/CKB_119/CKB_119-lyra-rev4_t.FCStd)
 - [CKB_119-lyra-rev4_t.stl](https://github.com/whinee/WhiskerFrame/blob/90928aef22ec9b78cecd7601e03188a9249dc6a2/3D%20Models/CardKB%20Case/CKB_119/CKB_119-lyra-rev4_t.stl)
+- [CKB_119-lyra-rev4_t_print.stl](https://github.com/whinee/WhiskerFrame/blob/720e3ed5c7784abe425c78d69da0b4149e23e8c8/3D%20Models/CardKB%20Case/CKB_119/CKB_119-lyra-rev4_t_print.stl)
 - [CKB_119-lyra-rev4_t.step](https://github.com/whinee/WhiskerFrame/blob/90928aef22ec9b78cecd7601e03188a9249dc6a2/3D%20Models/CardKB%20Case/CKB_119/CKB_119-lyra-rev4_t.step)
 - [CKB_119-lyra-rev4_b.FCStd](https://github.com/whinee/WhiskerFrame/blob/90928aef22ec9b78cecd7601e03188a9249dc6a2/3D%20Models/CardKB%20Case/CKB_119/CKB_119-lyra-rev4_b.FCStd)
 - [CKB_119-lyra-rev4_b.stl](https://github.com/whinee/WhiskerFrame/blob/90928aef22ec9b78cecd7601e03188a9249dc6a2/3D%20Models/CardKB%20Case/CKB_119/CKB_119-lyra-rev4_b.stl)
+- [CKB_119-lyra-rev4_b_print.stl](https://github.com/whinee/WhiskerFrame/blob/720e3ed5c7784abe425c78d69da0b4149e23e8c8/3D%20Models/CardKB%20Case/CKB_119/CKB_119-lyra-rev4_b_print.stl)
 - [CKB_119-lyra-rev4_b.step](https://github.com/whinee/WhiskerFrame/blob/90928aef22ec9b78cecd7601e03188a9249dc6a2/3D%20Models/CardKB%20Case/CKB_119/CKB_119-lyra-rev4_b.step)
+
+### Print Orientation
+
+- `CKB_119-lyra-rev4_t`: suggested orientation (untested): print flat back face-down on the build plate with keys facing up (pre-oriented in `CKB_119-lyra-rev4_t_print.stl`, matching n602's published STL orientation).
+- `CKB_119-lyra-rev4_b`: suggested orientation (untested): print broad rim face-down on the build plate (pre-oriented in `CKB_119-lyra-rev4_b_print.stl`, matching n602's published STL orientation).
 
 ## Credits & License
 
 - Original design: [Frame and Key-top for M5Stack CardKB](https://www.thingiverse.com/thing:3359571) by [n602](https://www.thingiverse.com/n602) ([@n602_NA](https://x.com/n602_NA)).
 - Upstream License: [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
 - This remix is released under the same license: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Detailed CAD modification lineage, quantitative verification metrics, and upstream correspondence: [`docs/NOTICE.md`](https://github.com/whinee/WhiskerFrame/blob/90928aef22ec9b78cecd7601e03188a9249dc6a2/docs/NOTICE.md) and [`docs/dev/ai/reproducibility/3d-models.md`](https://github.com/whinee/WhiskerFrame/blob/90928aef22ec9b78cecd7601e03188a9249dc6a2/docs/dev/ai/reproducibility/3d-models.md).
+- Detailed CAD modification lineage, quantitative verification metrics, and upstream correspondence: [`docs/NOTICE.md`](https://github.com/whinee/WhiskerFrame/blob/720e3ed5c7784abe425c78d69da0b4149e23e8c8/docs/NOTICE.md) and [`docs/dev/ai/reproducibility/3d-models.md`](https://github.com/whinee/WhiskerFrame/blob/720e3ed5c7784abe425c78d69da0b4149e23e8c8/docs/dev/ai/reproducibility/3d-models.md).
 
 ## Source Repository
 
 - GitHub repository: [whinee/WhiskerFrame](https://github.com/whinee/WhiskerFrame)
-- Headless parametric CAD reconstruction scripts and source models: [`3D Models/CardKB Case/CKB_119/`](https://github.com/whinee/WhiskerFrame/tree/90928aef22ec9b78cecd7601e03188a9249dc6a2/3D%20Models/CardKB%20Case/CKB_119)
+- Headless parametric CAD reconstruction scripts and source models: [`3D Models/CardKB Case/CKB_119/`](https://github.com/whinee/WhiskerFrame/tree/720e3ed5c7784abe425c78d69da0b4149e23e8c8/3D%20Models/CardKB%20Case/CKB_119) ([`reproduce_ckb119.py`](https://github.com/whinee/WhiskerFrame/blob/720e3ed5c7784abe425c78d69da0b4149e23e8c8/3D%20Models/CardKB%20Case/CKB_119/reproduce_ckb119.py))
 
 ## Future
 
