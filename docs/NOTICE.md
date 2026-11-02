@@ -45,13 +45,15 @@ The following models and distributions are derived from upstream Creative Common
 
 Older exploratory revisions (`CKB_119-lyra-rev0.FCStd` through `rev4.FCStd`) are intermediate work files and are not distributed in repository releases.
 
+*Verification Note*: CAD source files (`.FCStd` and `.step`) embed generation timestamps upon export and are verified by exact analytical geometry metrics (volume, bounding box, center of mass, face/edge/vertex counts) rather than file hashes. Only exported STL mesh files are hash-reproducible across replay runs.
+
 | Derivative File | Derived From | License | Modification Summary (Details: [`docs/dev/ai/reproducibility/3d-models.md`](dev/ai/reproducibility/3d-models.md)) |
 | --- | --- | --- | --- |
 | `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev2.FCStd` *(not distributed)* | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Clover modifier keys (4.0mm), shaved modifier corridors (X=41.40mm), widened perimeter wall (+2.00mm). |
 | `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev3.FCStd` *(not distributed)* | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Reverted modifiers, flush Grove connector opening, excised inter-key teeth. |
 | `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4.FCStd` *(not distributed)* | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Corrected mating orientation, zero clash (0.0000 mm³ interference volume) between key-top and tray. |
-| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.FCStd`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.step`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.stl` | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Bottom enclosure tray: geometry is UNCHANGED from n602's bottom frame (`Part__Feature`), only translated/rotated into assembly coordinates. |
-| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.FCStd`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.step`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.stl` | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Flexible living-hinge key-top plate: jailbar removal across Rows 0–3, key window-corner squaring, Row 0 ceiling flattened (Y=24.80mm), inter-key teeth excised. |
+| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.FCStd`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.step`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b.stl`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_b_print.stl` | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Bottom enclosure tray: geometry is UNCHANGED from n602's bottom frame (`Part__Feature`), only translated/rotated into assembly coordinates (`_print.stl` pre-oriented rim-down on build plate at ZMin=0, matching n602 `CKB_119b.stl`). |
+| `3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.FCStd`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.step`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t.stl`<br>`3D Models/CardKB Case/CKB_119/CKB_119-lyra-rev4_t_print.stl` | `CKB_119_.stp` (n602) | CC BY-SA 4.0 | Flexible living-hinge key-top plate: jailbar removal across Rows 0–3, key window-corner squaring, Row 0 ceiling flattened (Y=24.80mm), inter-key teeth excised (`_print.stl` pre-oriented flat back on build plate at ZMin=0, keys face-up, matching n602 `CKB_119t_.stl`). |
 
 ### Thingiverse Remix Publication
 
@@ -79,7 +81,7 @@ I ([@whi_nyaan](https://x.com/whi_nyaan)) replied to [n602](https://x.com/n602_N
 
 ## Artwork by Cess (historical)
 
-Art by Cess_.2 (https://www.facebook.com/Cesstwo44) was included in earlier versions with the artist's permission as relayed by Lyra; it was removed from the current tree in commit `8afee37`; earlier versions that contain it remain the artist's work and are not covered by this repository's license.
+Artwork by Cess_.2 (https://www.facebook.com/Cesstwo44) was published in an earlier commit; permission status unverified; removed from HEAD in 8afee37; history retains it. Earlier versions that contain it remain the artist's work and are not covered by this repository's license.
 
 ---
 

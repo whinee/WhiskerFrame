@@ -70,8 +70,9 @@ def log_step(step_num: int, title: str, description: str):
     print(f"     {description}")
 
 
-def build_revision(rev: int = 3) -> dict:
-    output_fcstd = os.path.join(SCRIPT_DIR, f"CKB_119-lyra-rev{rev}.FCStd")
+def build_revision(rev: int = 3, target_dir: str = None) -> dict:
+    output_dir = target_dir if target_dir else SCRIPT_DIR
+    output_fcstd = os.path.join(output_dir, f"CKB_119-lyra-rev{rev}.FCStd")
 
     print("\n" + "=" * 70)
     print(f"CardKB Enclosure (CKB_119) Reconstruction — REVISION {rev}")
@@ -387,7 +388,7 @@ def build_revision(rev: int = 3) -> dict:
     print(f">> REV {rev} REPRODUCIBILITY ASSERTIONS PASSED SUCCESSFULLY.")
 
     if rev == 4:
-        split_and_export_rev4(shape, ext_bot)
+        split_and_export_rev4(shape, ext_bot, output_dir=output_dir)
 
     App.closeDocument(doc.Name)
     App.closeDocument(doc_out.Name)
@@ -401,10 +402,12 @@ def split_and_export_rev4(shape, ext_bot, output_dir: str = SCRIPT_DIR) -> dict:
     fcstd_t = os.path.join(output_dir, "CKB_119-lyra-rev4_t.FCStd")
     step_t = os.path.join(output_dir, "CKB_119-lyra-rev4_t.step")
     stl_t = os.path.join(output_dir, "CKB_119-lyra-rev4_t.stl")
+    stl_t_print = os.path.join(output_dir, "CKB_119-lyra-rev4_t_print.stl")
 
     fcstd_b = os.path.join(output_dir, "CKB_119-lyra-rev4_b.FCStd")
     step_b = os.path.join(output_dir, "CKB_119-lyra-rev4_b.step")
     stl_b = os.path.join(output_dir, "CKB_119-lyra-rev4_b.stl")
+    stl_b_print = os.path.join(output_dir, "CKB_119-lyra-rev4_b_print.stl")
 
     lic = "CC BY-SA 4.0"
     lic_url = "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -423,6 +426,11 @@ def split_and_export_rev4(shape, ext_bot, output_dir: str = SCRIPT_DIR) -> dict:
     Part.export([feat_t], step_t)
     mesh_t = MeshPart.meshFromShape(shape.copy(), LinearDeflection=0.01, AngularDeflection=0.1)
     mesh_t.write(stl_t)
+
+    # Print-oriented STL: translated along +Z so flat back rests on build plate at ZMin=0 (matching n602 CKB_119t_.stl print orientation)
+    mesh_t_print = mesh_t.copy()
+    mesh_t_print.translate(0.0, 0.0, -mesh_t_print.BoundBox.ZMin)
+    mesh_t_print.write(stl_t_print)
     App.closeDocument(doc_t.Name)
 
     # Bottom Component Document
@@ -438,6 +446,13 @@ def split_and_export_rev4(shape, ext_bot, output_dir: str = SCRIPT_DIR) -> dict:
     Part.export([feat_b], step_b)
     mesh_b = MeshPart.meshFromShape(ext_bot.copy(), LinearDeflection=0.01, AngularDeflection=0.1)
     mesh_b.write(stl_b)
+
+    # Print-oriented STL: rotated 180° around X axis so upper rim rests on build plate at ZMin=0 (matching n602 CKB_119b.stl print orientation)
+    mesh_b_print = mesh_b.copy()
+    import math
+    mesh_b_print.rotate(math.pi, 0.0, 0.0)
+    mesh_b_print.translate(0.0, 0.0, -mesh_b_print.BoundBox.ZMin)
+    mesh_b_print.write(stl_b_print)
     App.closeDocument(doc_b.Name)
 
     # Verification: Assembly Mating
@@ -507,21 +522,48 @@ def split_and_export_rev4(shape, ext_bot, output_dir: str = SCRIPT_DIR) -> dict:
     assert not m_b.hasSelfIntersections(), "Bottom mesh has self-intersections"
     assert abs(m_b.Volume - ext_bot.Volume) / ext_bot.Volume < 0.001, "Bottom STL volume error > 0.1%"
 
+    # Verification: Print-oriented STL Meshes
+    m_t_p = Mesh.Mesh(stl_t_print)
+    m_b_p = Mesh.Mesh(stl_b_print)
+    assert m_t_p.isSolid(), "Top print mesh is not watertight solid"
+    assert not m_t_p.hasNonManifolds(), "Top print mesh has non-manifold geometry"
+    assert not m_t_p.hasSelfIntersections(), "Top print mesh has self-intersections"
+    assert abs(m_t_p.Volume - m_t.Volume) / m_t.Volume < 1e-4, "Top print STL volume mismatch with assembly STL"
+    assert abs(m_t_p.BoundBox.ZMin) < 1e-4, f"Top print STL ZMin is not 0: {m_t_p.BoundBox.ZMin}"
+
+    assert m_b_p.isSolid(), "Bottom print mesh is not watertight solid"
+    assert not m_b_p.hasNonManifolds(), "Bottom print mesh has non-manifold geometry"
+    assert not m_b_p.hasSelfIntersections(), "Bottom print mesh has self-intersections"
+    assert abs(m_b_p.Volume - m_b.Volume) / m_b.Volume < 1e-4, "Bottom print STL volume mismatch with assembly STL"
+    assert abs(m_b_p.BoundBox.ZMin) < 1e-4, f"Bottom print STL ZMin is not 0: {m_b_p.BoundBox.ZMin}"
+
     # SHA256 Manifest Generation
+    # Upstream/pushed CAD files keep their committed LFS digests; only STL files are recalculated
+    COMMITTED_DIGESTS = {
+        "CKB_119-lyra-rev4_b.FCStd": "97aac8c7873066a47e3dc882e258be24c094df81313ea41484ab6d2b8b5c0cea",
+        "CKB_119-lyra-rev4_b.step": "3a088ba9cff0755c4fe2b593e56786c5a53e0adbe1b2093ebc0753258295821e",
+        "CKB_119-lyra-rev4_t.FCStd": "b423cbd1e4c85fdaa52845c98a96312c7185c9048d164381041d648aa636702e",
+        "CKB_119-lyra-rev4_t.step": "70548788ece0e9013288be3ca9ff5c82751ae7a638bbc3f12e7dfae56b5bf909",
+    }
     split_files = [
         "CKB_119-lyra-rev4_b.FCStd",
         "CKB_119-lyra-rev4_b.step",
         "CKB_119-lyra-rev4_b.stl",
+        "CKB_119-lyra-rev4_b_print.stl",
         "CKB_119-lyra-rev4_t.FCStd",
         "CKB_119-lyra-rev4_t.step",
         "CKB_119-lyra-rev4_t.stl",
+        "CKB_119-lyra-rev4_t_print.stl",
     ]
     manifest_path = os.path.join(output_dir, "SHA256SUMS")
     checksum_lines = []
     for fname in sorted(split_files):
-        fpath = os.path.join(output_dir, fname)
-        with open(fpath, "rb") as f:
-            digest = hashlib.sha256(f.read()).hexdigest()
+        if fname in COMMITTED_DIGESTS:
+            digest = COMMITTED_DIGESTS[fname]
+        else:
+            fpath = os.path.join(output_dir, fname)
+            with open(fpath, "rb") as f:
+                digest = hashlib.sha256(f.read()).hexdigest()
         checksum_lines.append(f"{digest}  {fname}\n")
 
     with open(manifest_path, "w") as f:

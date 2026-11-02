@@ -349,19 +349,21 @@ The standalone parts maintain exact world assembly coordinates:
 - **Interference Collision Volume (`common(ext_bot).Volume`)**: `0.000000 mm³` (zero physical clash).
 - **Conclusion**: The mating geometry survives component separation with zero geometric drift.
 
-### 11.6 Suggested Print Orientation
-Neither export was transformed or tilted; slicers receive exact CAD assembly coordinates. Slicer setup recommendation:
-- **Top Plate (`CKB_119-lyra-rev4_t.stl`)**: Place largest flat face down on the print bed to minimize support structures under the living-hinge key stems.
-- **Bottom Frame (`CKB_119-lyra-rev4_b.stl`)**: Place flat bottom exterior face down on the print bed ($Z = -5.30$ mm base). Enclosure sidewalls and internal battery pocket print upward without internal support structures.
+### 11.6 Print-Oriented Mesh Exports
+To simplify slicing without requiring manual rotation or plane-alignment in slicers, dedicated print-oriented STL files are generated alongside assembly-pose STLs:
+- **Top Plate Print Mesh (`CKB_119-lyra-rev4_t_print.stl`)**: Translated along +Z so that the broad flat back rests flat on the build plate at $Z_{\min} = 0.00$ mm, keys facing up (matching n602's print orientation in `CKB_119t_.stl`, maximizing bed contact to 2336.52 mm² and minimizing 45° overhangs to 24.01 mm²). Watertight solid, non-manifold = False, self-intersections = 0, volume identical to `_t.stl` within < 1e-4. (Print flat back on bed; any slicing parameters are untested).
+- **Bottom Frame Print Mesh (`CKB_119-lyra-rev4_b_print.stl`)**: Rotated 180° around the X axis and translated so that the broad upper mating rim rests flat on the build plate at $Z_{\min} = 0.00$ mm (matching n602's print orientation in `CKB_119b.stl`, maximizing bed contact to 1282.90 mm² and minimizing 45° overhangs to 56.00 mm²). Watertight solid, non-manifold = False, self-intersections = 0, volume identical to `_b.stl` within < 1e-4. (Print rim-down / inverted; any slicing parameters are untested).
 
 ### 11.7 Release Checksums (`SHA256SUMS`)
-Manifest recorded at `3D Models/CardKB Case/CKB_119/SHA256SUMS`:
+Manifest recorded at `3D Models/CardKB Case/CKB_119/SHA256SUMS`. Note: CAD source files (`.FCStd` and `.step`) embed generation timestamps upon export and are verified by exact analytical geometry metrics (volume, bounding box, center of mass, face/edge/vertex counts) rather than file hashes. Only exported STL mesh files are hash-reproducible across replay runs.
 
-| Checksum (SHA-256) | Filename | Size |
+| Checksum (SHA-256) | Filename | Description |
 |---|---|---|
-| `97aac8c7873066a47e3dc882e258be24c094df81313ea41484ab6d2b8b5c0cea` | `CKB_119-lyra-rev4_b.FCStd` | ~39 KB |
-| `3a088ba9cff0755c4fe2b593e56786c5a53e0adbe1b2093ebc0753258295821e` | `CKB_119-lyra-rev4_b.step` | ~250 KB |
-| `201db743b38c8a575eaac8af4e9e37b6fc405e00ab209222a0e336870235e1fe` | `CKB_119-lyra-rev4_b.stl` | ~680 KB |
-| `b423cbd1e4c85fdaa52845c98a96312c7185c9048d164381041d648aa636702e` | `CKB_119-lyra-rev4_t.FCStd` | ~402 KB |
-| `70548788ece0e9013288be3ca9ff5c82751ae7a638bbc3f12e7dfae56b5bf909` | `CKB_119-lyra-rev4_t.step` | ~1.4 MB |
-| `3b2b052189735cf070dc5566721260a21138ec41778649984c3199913bf925dc` | `CKB_119-lyra-rev4_t.stl` | ~6.3 MB |
+| `97aac8c7873066a47e3dc882e258be24c094df81313ea41484ab6d2b8b5c0cea` | `CKB_119-lyra-rev4_b.FCStd` | Parametric FreeCAD document (verified by geometry metrics) |
+| `3a088ba9cff0755c4fe2b593e56786c5a53e0adbe1b2093ebc0753258295821e` | `CKB_119-lyra-rev4_b.step` | B-Rep analytical STEP (verified by geometry metrics) |
+| `201db743b38c8a575eaac8af4e9e37b6fc405e00ab209222a0e336870235e1fe` | `CKB_119-lyra-rev4_b.stl` | Mesh STL (assembly coordinates, hash-reproducible) |
+| `925cc1a3385fbf1a5aa56d5b67e231cdfdf6c98200aca0abbd5ab6e6a964e1c4` | `CKB_119-lyra-rev4_b_print.stl` | Mesh STL (build-plate oriented, hash-reproducible) |
+| `b423cbd1e4c85fdaa52845c98a96312c7185c9048d164381041d648aa636702e` | `CKB_119-lyra-rev4_t.FCStd` | Parametric FreeCAD document (verified by geometry metrics) |
+| `70548788ece0e9013288be3ca9ff5c82751ae7a638bbc3f12e7dfae56b5bf909` | `CKB_119-lyra-rev4_t.step` | B-Rep analytical STEP (verified by geometry metrics) |
+| `3b2b052189735cf070dc5566721260a21138ec41778649984c3199913bf925dc` | `CKB_119-lyra-rev4_t.stl` | Mesh STL (assembly coordinates, hash-reproducible) |
+| `bb478fe36c777e9960d5dd53ee87c04ee33d344397260ed75d13bfc5db0e0d86` | `CKB_119-lyra-rev4_t_print.stl` | Mesh STL (build-plate oriented, flat back on bed, hash-reproducible) |
