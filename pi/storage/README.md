@@ -21,7 +21,7 @@ Set the `storage` block in `.whiskerframe.yaml` (not the committed example):
 ```yaml
 storage:
   enabled: true
-  mount_point: "/mnt/storage"
+  mount_point: "/mnt/250GB-SSD"
   device_uuid: "<blkid UUID of the filesystem>"
   fstype: "btrfs"
   subvol: "@data"
@@ -47,8 +47,9 @@ ssh -i "${DEFAULT_KEY_PATH}" "${PI_USER}@${PI_HOST}" \
   'sudo python3 ~/cyberdeck/pi/storage/install_mount.py --apply'
 
 # 3. enable the unit (deliberate separate step; name is printed by step 2)
+#    For /mnt/250GB-SSD the escaped unit name is mnt-250GB\x2dSSD.mount.
 ssh -i "${DEFAULT_KEY_PATH}" "${PI_USER}@${PI_HOST}" \
-  'sudo systemctl enable --now "mnt-storage.mount"'
+  'sudo systemctl enable --now "mnt-250GB\x2dSSD.mount"'
 ```
 
 The generator never runs mkfs/mount and never enables the unit. Formatting the
@@ -60,15 +61,15 @@ SSD (destructive) and enabling the mount stay manual.
 ## Verify
 
 ```sh
-ssh -i "${DEFAULT_KEY_PATH}" "${PI_USER}@${PI_HOST}" 'findmnt ${STORAGE_MOUNT_POINT:-/mnt/storage}'
+ssh -i "${DEFAULT_KEY_PATH}" "${PI_USER}@${PI_HOST}" 'findmnt ${STORAGE_MOUNT_POINT:-/mnt/250GB-SSD}'
 ```
 
 ## Rollback
 
 ```sh
 ssh -i "${DEFAULT_KEY_PATH}" "${PI_USER}@${PI_HOST}" \
-  'sudo systemctl disable --now "mnt-storage.mount" \
-   && sudo rm /etc/systemd/system/"mnt-storage.mount" \
+  'sudo systemctl disable --now "mnt-250GB\x2dSSD.mount" \
+   && sudo rm /etc/systemd/system/"mnt-250GB\x2dSSD.mount" \
    && sudo systemctl daemon-reload'
 ```
 

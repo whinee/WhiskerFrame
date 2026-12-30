@@ -178,7 +178,7 @@ available in an automated run.
    installs, upgrades, or modifies anything on the Pi.
 4. **SSH key referenced by path only.** `ssh_run` passes the private key to
    `ssh` via `-i <path>`; the module never opens, reads, or logs the key's
-   contents. The default path `/home/lyra/.ssh/id_rsa` is a module constant.
+   contents. The default path `~/.ssh/id_ed25519` is a module constant.
 5. **No shell, argument-vector invocation.** The remote command is passed to
    `subprocess.run` as an argument vector with `BatchMode=yes` (no interactive
    prompts) and a bounded `ConnectTimeout`/`timeout`, avoiding shell

@@ -7,7 +7,7 @@ Running log of every action, decision, and failure. Newest at bottom.
 
 ---
 
-## Ground facts (07:33, read-only on Pi 10.0.0.212)
+## Ground facts (07:33, read-only on Pi 192.0.2.10)
 
 - **SSD identity (unambiguous):** `/dev/disk/by-id/ata-Samsung_SSD_860_EVO_250GB_S4CJNZFN450264M` → `/dev/sda`, 232.9G, USB, Samsung SSD 860 EVO 250GB. Also `usb-...` and `wwn-0x5002538ec04d5358` aliases. Exactly one SATA disk → not ambiguous.
 - **Current SSD fs:** `sda1` ext4, LABEL `cyberdeck-ssd`, UUID `a6ca355e-8854-4440-b4ef-113e3b44287d`, mounted `/mnt/250GB-SSD`.

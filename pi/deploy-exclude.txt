@@ -2,8 +2,8 @@
 #
 # Use with:
 #   rsync -av --exclude-from=pi/deploy-exclude.txt \
-#       -e "ssh -i /home/lyra/.ssh/id_rsa" \
-#       ./ root@10.0.0.212:/opt/cyd-display-link/
+#       -e "ssh -i ~/.ssh/id_ed25519" \
+#       ./ root@192.0.2.10:/opt/cyd-display-link/
 #
 # The Pi only needs: the whiskerframe/ runtime package, the pi/ provisioning
 # project, and scripts/ (device discovery, flash gate, env check). Everything

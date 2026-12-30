@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 """
 Optional Pillow-based host-side preview renderer for the CYD Display Link.
 
@@ -19,6 +17,21 @@ fully operable without it. Only when a preview function is actually invoked with
 Pillow installed is a clear error raised naming the missing dependency (Req 4.4).
 """
 
+from __future__ import annotations
+
+import struct
+from collections.abc import Iterable
+from typing import TYPE_CHECKING, cast
+
+from whiskerframe.anchors import resolve_anchor
+from whiskerframe.metrics import FONT_METRICS, line_width
+from whiskerframe.metrics import line_height as glyph_height
+from whiskerframe.models import DrawRect, DrawText
+from whiskerframe.terminal import DrawCells, DrawImage, Scroll
+
+if TYPE_CHECKING:
+    from PIL import Image
+
 __all__ = [
     "DEFAULT_BG_RGB565",
     "DISPLAY_HEIGHT",
@@ -26,20 +39,6 @@ __all__ = [
     "PreviewRenderer",
     "rgb565_to_rgb888",
 ]
-
-import struct
-from collections.abc import Iterable
-from typing import TYPE_CHECKING, cast
-
-from whiskerframe.anchors import resolve_anchor
-from whiskerframe.metrics import FONT_METRICS
-from whiskerframe.metrics import line_height as glyph_height
-from whiskerframe.metrics import line_width
-from whiskerframe.models import DrawRect, DrawText
-from whiskerframe.terminal import DrawCells, DrawImage, Scroll
-
-if TYPE_CHECKING:
-    from PIL import Image
 
 DISPLAY_WIDTH: int = 320
 """Default preview canvas width in pixels, matching the rotated ILI9341 extent."""
@@ -129,9 +128,9 @@ class PreviewRenderer:
 
     def draw_command(
         self,
-        image: 'Image.Image',
+        image: Image.Image,
         command: DrawText | DrawRect | DrawCells | Scroll | DrawImage,
-    ) -> 'Image.Image':
+    ) -> Image.Image:
         """
         Draw a single resolved command onto an existing Pillow image buffer.
 
@@ -141,14 +140,19 @@ class PreviewRenderer:
 
         Returns:
         `Image.Image`: The updated image.
+
         """
-        image_module = _require_pillow()
+        _require_pillow()
         from PIL import ImageDraw
+
         draw = ImageDraw.Draw(image)
         self._draw_command(draw, command)
-        return cast("Image.Image", image)
+        return image
 
-    def render(self, commands: Iterable[DrawText | DrawRect | DrawCells | Scroll | DrawImage]) -> 'Image.Image':
+    def render(
+        self,
+        commands: Iterable[DrawText | DrawRect | DrawCells | Scroll | DrawImage],
+    ) -> Image.Image:
         image_module = _require_pillow()
         image = image_module.new(
             "RGB",
@@ -159,7 +163,11 @@ class PreviewRenderer:
             self.draw_command(image, command)
         return cast("Image.Image", image)
 
-    def _draw_command(self, draw: object, command: DrawText | DrawRect | DrawCells | Scroll | DrawImage) -> None:
+    def _draw_command(  # noqa: C901
+        self,
+        draw: object,
+        command: DrawText | DrawRect | DrawCells | Scroll | DrawImage,
+    ) -> None:
         if isinstance(command, DrawText):
             self._draw_text(draw, command)
         elif isinstance(command, DrawRect):
@@ -202,7 +210,7 @@ class PreviewRenderer:
                 continue
             draw.text((origin_x, origin_y), line, fill=fill)
 
-    def _draw_cells(self, draw: object, command: DrawCells) -> None:
+    def _draw_cells(self, draw: object, command: DrawCells) -> None:  # noqa: C901
         metrics = FONT_METRICS.get(command.font_size, FONT_METRICS[1])
         cell_w = metrics.cell_width
         cell_h = metrics.cell_height
@@ -217,7 +225,10 @@ class PreviewRenderer:
         bg_w = min(run_px, self.width - base_x)
         if bg_w > 0:
             bg_color = rgb565_to_rgb888(command.bg)
-            draw.rectangle((base_x, base_y, base_x + bg_w, base_y + cell_h), fill=bg_color)
+            draw.rectangle(
+                (base_x, base_y, base_x + bg_w, base_y + cell_h),
+                fill=bg_color,
+            )
 
         fg_color = rgb565_to_rgb888(command.fg)
 
@@ -225,7 +236,7 @@ class PreviewRenderer:
             cx = base_x + i * cell_w
             if cx >= self.width:
                 break
-            if ch != ' ' and ch != '\0':
+            if ch != " " and ch != "\0":
                 draw.text((cx, base_y), ch, fill=fg_color)
 
     def _draw_scroll(self, draw: object, command: Scroll) -> None:
@@ -251,7 +262,10 @@ class PreviewRenderer:
             box = (0, band_top + shift, self.width, band_bottom)
             region = image.crop(box)
             image.paste(region, (0, band_top))
-            draw.rectangle((0, band_bottom - shift, self.width, band_bottom), fill=fill_color)
+            draw.rectangle(
+                (0, band_bottom - shift, self.width, band_bottom),
+                fill=fill_color,
+            )
         else:
             # Scroll down
             box = (0, band_top, self.width, band_bottom - shift)
@@ -265,7 +279,7 @@ class PreviewRenderer:
         h = command.h
         if w == 0 or h == 0 or len(command.data) < w * h * 2:
             return
-        pixels = struct.unpack(f"<{w * h}H", command.data[:w * h * 2])
+        pixels = struct.unpack(f"<{w * h}H", command.data[: w * h * 2])
         rgb888_bytes = bytearray(w * h * 3)
         for i, p in enumerate(pixels):
             r8, g8, b8 = rgb565_to_rgb888(p)
@@ -273,6 +287,7 @@ class PreviewRenderer:
             rgb888_bytes[i * 3 + 1] = g8
             rgb888_bytes[i * 3 + 2] = b8
         from PIL import Image as PILImage
+
         patch = PILImage.frombytes("RGB", (w, h), bytes(rgb888_bytes))
         image.paste(patch, (command.x, command.y))
 

@@ -79,11 +79,21 @@ def _read_template(filename: str) -> str:
 
 
 def check_guest_account_definition() -> AuditResult:
-    """Verify guest user defaults and credentials configuration."""
+    """Verify guest user defaults and vault-provisioned credentials configuration."""
     defaults = _load_yaml(_GUEST_ROLE / "defaults" / "main.yml")
     assert defaults.get("guest_user") == "guest", "guest_user must be 'guest'"
     pw_hash = defaults.get("guest_password_hash", "")
-    assert pw_hash.startswith("$6$cyberdeck$"), "Password hash must be SHA-512 crypt"
+    assert pw_hash == "", "guest_password_hash must not be committed; provision via vault/extra-vars"
+    tasks = _load_yaml(_GUEST_ROLE / "tasks" / "main.yml")
+    assert isinstance(tasks, list)
+    guard = next(
+        (t for t in tasks if isinstance(t.get("ansible.builtin.assert"), dict)),
+        None,
+    )
+    assert guard is not None, "Guest credential provisioning guard missing"
+    assert guard.get("no_log") is True, "Guest credential provisioning guard must set no_log"
+    guard_text = str(guard.get("ansible.builtin.assert"))
+    assert "guest_password_hash" in guard_text and "startswith('$6$')" in guard_text
     assert defaults.get("guest_home") == "/home/guest", "Home must be /home/guest"
     assert defaults.get("guest_memory_max") == "64M", "MemoryMax must be 64M"
     assert defaults.get("guest_tasks_max") == 30, "TasksMax must be 30"
@@ -93,7 +103,7 @@ def check_guest_account_definition() -> AuditResult:
         domain="Guest Sandbox",
         name="Account & Credential Definition",
         passed=True,
-        details="User 'guest', SHA-512 crypt, 64M RAM, 30 tasks, 50% CPU, 5s timeout",
+        details="User 'guest', SHA-512 crypt provisioned via vault/extra-vars, 64M RAM, 30 tasks, 50% CPU, 5s timeout",
     )
 
 
@@ -345,7 +355,7 @@ def check_gitleaks_zero_findings() -> AuditResult:
     """Run gitleaks detect across all commits to assert 0 secrets."""
     bin_path = shutil.which("gitleaks")
     if not bin_path:
-        for candidate in ["/usr/local/bin/gitleaks", "/home/lyra/.local/bin/gitleaks"]:
+        for candidate in ["/usr/local/bin/gitleaks", str(Path.home() / ".local" / "bin" / "gitleaks")]:
             if Path(candidate).is_file():
                 bin_path = candidate
                 break
@@ -354,7 +364,7 @@ def check_gitleaks_zero_findings() -> AuditResult:
             domain="Secrets Audit",
             name="Gitleaks Commit Scan",
             passed=False,
-            details=f"gitleaks binary not found in PATH, /usr/local/bin, or /home/lyra/.local/bin",
+            details="gitleaks binary not found in PATH, /usr/local/bin, or $HOME/.local/bin",
         )
 
     res = subprocess.run(  # noqa: S603

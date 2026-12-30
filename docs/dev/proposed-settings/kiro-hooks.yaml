@@ -9,6 +9,6 @@ hooks:
         - edit
         - bash
         - shell
-      command: "/home/lyra/.config/agent-policy/bin/spec-interview-guard"
+      command: "~/.config/agent-policy/bin/spec-interview-guard"
       timeout_seconds: 15
       fail_action: block

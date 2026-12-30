@@ -37,14 +37,14 @@ Steps marked **IRREVERSIBLE** overwrite hardware state — read their safety not
 2. Boot the Pi, find it on the network, and confirm key-based SSH:
 
    ```sh
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 "uname -a && python3 --version"
+   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 "uname -a && python3 --version"
    ```
 
    Expected: kernel/arch line and a Python 3.x version. (Adjust the IP/user to
-   your Pi; this project uses `root@10.0.0.212`.)
+   your Pi; this project uses `root@192.0.2.10`.)
 
 3. Record the Pi's address and the SSH key path. They are referenced throughout
-   (`10.0.0.212`, `/home/lyra/.ssh/id_rsa`).
+   (`192.0.2.10`, `~/.ssh/id_ed25519`).
 
 ---
 
@@ -59,15 +59,15 @@ the externally-managed system Python.
 
    ```sh
    rsync -av --exclude-from=pi/deploy-exclude.txt \
-       -e "ssh -i /home/lyra/.ssh/id_rsa" \
-       ./ root@10.0.0.212:/opt/cyd-display-link/
+       -e "ssh -i ~/.ssh/id_ed25519" \
+       ./ root@192.0.2.10:/opt/cyd-display-link/
    ```
 
 2. Provision the uv-managed venv on the Pi (installs uv if missing, then
    `uv sync`; idempotent — safe to re-run):
 
    ```sh
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 \
+   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 \
        "cd /opt/cyd-display-link/pi && ./bootstrap.sh"
    ```
 
@@ -218,7 +218,7 @@ Wire the UPS I2C to the Pi's **hardware I2C-1** bus (GPIO 2/3), per
 1. Enable the ARM I2C bus and ensure `i2c-dev` loads (idempotent):
 
    ```sh
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 '
+   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 '
      CFG=/boot/firmware/config.txt
      cp "$CFG" "$CFG.bak.$(date +%s)"
      grep -q "^dtparam=i2c_arm=on" "$CFG" || sed -i "s/^#dtparam=i2c_arm=on/dtparam=i2c_arm=on/" "$CFG"
@@ -230,13 +230,13 @@ Wire the UPS I2C to the Pi's **hardware I2C-1** bus (GPIO 2/3), per
 2. Reboot and wait:
 
    ```sh
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 "nohup reboot >/dev/null 2>&1 &"; sleep 45
+   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 "nohup reboot >/dev/null 2>&1 &"; sleep 45
    ```
 
 3. Confirm the bus and detect the INA219 (needs `i2c-tools`: `apt install i2c-tools`):
 
    ```sh
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 "ls /dev/i2c-* && i2cdetect -y 1"
+   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 "ls /dev/i2c-* && i2cdetect -y 1"
    ```
 
    Expected: `/dev/i2c-1` present and address **`41`** shown in the grid. If the
@@ -250,7 +250,7 @@ battery percentage for the 3S pack (full `12.6V` = 100%, empty `9.0V` = 0%,
 clamped), and publishes battery status; it runs as a systemd service. Install:
 
 ```sh
-ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 \
+ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 \
     "cd /opt/cyd-display-link/pi/battery_monitor && ./install.sh"
 ```
 
@@ -270,24 +270,24 @@ separate from the UPS on I2C-1. See `docs/Schematics.md` for wiring.
 1. Enable I2C-0 (idempotent) and reboot:
 
    ```sh
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 -C '
+   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 -C '
      CFG=/boot/firmware/config.txt; cp "$CFG" "$CFG.bak.$(date +%s)"
      grep -q "^dtparam=i2c_vc=on" "$CFG" || echo "dtparam=i2c_vc=on" >> "$CFG"
      grep -q "^dtoverlay=i2c0" "$CFG" || echo "dtoverlay=i2c0,pins_0_1" >> "$CFG"'
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 -C "nohup reboot >/dev/null 2>&1 &"; sleep 45
+   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 -C "nohup reboot >/dev/null 2>&1 &"; sleep 45
    ```
 
 2. Detect the CardKB (expect `5f` on bus 0):
 
    ```sh
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 -C "i2cdetect -y 0"
+   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 -C "i2cdetect -y 0"
    ```
 
 3. Read keys (requires the deployed Pi runtime). A pressed key returns its ASCII
    byte; idle returns `0`:
 
    ```sh
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 -C "cd /opt/cyd-display-link/pi && .venv/bin/python -c \"from cardkb.reader import CardKB
+   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 -C "cd /opt/cyd-display-link/pi && .venv/bin/python -c \"from cardkb.reader import CardKB
    with CardKB(bus=0, address=0x5f) as kb:
        print('press keys (Ctrl-C to stop)')
        for k in kb.keys():
@@ -317,7 +317,7 @@ This daemon ties together the CYD serial display (Section C), the CardKB
 > it first:
 >
 > ```sh
-> ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 -C "systemctl stop terminal"
+> ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 -C "systemctl stop terminal"
 > ```
 >
 > Re-start it (or re-run the installer) when done.
@@ -340,7 +340,7 @@ This daemon ties together the CYD serial display (Section C), the CardKB
    directory):
 
    ```sh
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 -C \
+   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 -C \
      "cd /opt/cyd-display-link/pi/terminal && chmod +x install.sh && ./install.sh"
    ```
 
@@ -382,7 +382,7 @@ See `docs/api/unreleased/ai-decisions.md` for the full rationale.
 
 Identifying facts for this build:
 
-- Pi: `root@10.0.0.212`, key `/home/lyra/.ssh/id_rsa`, deploy path `/opt/cyd-display-link`
+- Pi: `root@192.0.2.10`, key `~/.ssh/id_ed25519`, deploy path `/opt/cyd-display-link`
 - CYD: CH340 `1a86:7523`, `/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0`, 115200 baud
 - UPS: INA219 on `/dev/i2c-1` at `0x41`, 3S pack (9.0-12.6V)
 

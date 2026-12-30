@@ -5,7 +5,7 @@
 +  - capability: guard_hook
 +    hook: pre_tool_use
 +    tools: ["write", "edit", "shell", "bash"]
-+    command: "/home/lyra/.config/agent-policy/bin/spec-interview-guard"
++    command: "~/.config/agent-policy/bin/spec-interview-guard"
 +    effect: enforce
 +    fail_closed: true
    - capability: web_fetch

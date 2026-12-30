@@ -51,7 +51,7 @@ The block image was created live while the root filesystem was mounted read-writ
 - The backup directory copied from the SSD to the workstation:
   ```bash
   # Offload from Cyberdeck SSD (when online):
-  rsync -avz --bwlimit=5000 root@10.0.0.212:/mnt/250GB-SSD/backup/2026-10-14/ ./backup-2026-10-14/
+  rsync -avz --bwlimit=5000 root@192.0.2.10:/mnt/250GB-SSD/backup/2026-10-14/ ./backup-2026-10-14/
   ```
 
 #### Step 1: Verify Checksums
@@ -110,7 +110,7 @@ If the Cyberdeck is booted into a minimal recovery environment (or via USB mass 
 ## 3. Post-Restore Verification Checklist
 
 After restoring and booting the restored system:
-- [ ] Connect via serial console or SSH (`root@10.0.0.212`).
+- [ ] Connect via serial console or SSH (`root@192.0.2.10`).
 - [ ] Run `dmesg | grep -E "EXT4|error|mmc"` to confirm clean journal replay without uncorrected errors.
 - [ ] Run `btrfs filesystem show` to ensure the SSD `/mnt/250GB-SSD` mounted cleanly.
 - [ ] Run `systemctl --failed` to verify all services (`terminal.service`, `battery-monitor.service`, `cyberdeck-net-heal.timer`) started successfully.

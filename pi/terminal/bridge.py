@@ -310,7 +310,8 @@ class TerminalBridge:
                     os.unlink(self._mirror_socket_path)
                 server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
                 server.bind(self._mirror_socket_path)
-                os.chmod(self._mirror_socket_path, 0o777)
+                # Mirror frames are root-only; never expose the stream to other local users.
+                os.chmod(self._mirror_socket_path, 0o600)
                 server.listen(5)
                 while True:
                     try:

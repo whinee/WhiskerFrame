@@ -97,7 +97,7 @@ terminal:
 # reads this block and generates the systemd .mount unit (run --dry-run first).
 storage:
   enabled: false
-  mount_point: "/mnt/storage"
+  mount_point: "/mnt/250GB-SSD"
   device_uuid: ""          # from `blkid` on the Pi; empty => generator is a no-op
   fstype: "btrfs"          # btrfs: data subvolume mounted with compress=zstd + noatime
   subvol: "@data"          # (btrfs only) data subvolume mounted at mount_point

@@ -203,7 +203,7 @@ Structured operational procedures for stage incidents.
    * Press `Fn + Backspace` (force display geometry rebuild and full grid repaint).
 3. If connected to venue Wi-Fi / hotspot, execute SSH rescue from laptop:
    ```bash
-   ssh neko@10.0.0.212 "sudo systemctl restart terminal.service"
+   ssh neko@192.0.2.10 "sudo systemctl restart terminal.service"
    ```
 
 #### Root Cause
@@ -423,7 +423,7 @@ Complete this checklist on the morning of October 17, 2026, before leaving for t
 * **Size:** 59.5 GB raw block stream compressed to 2.59 GiB with `zstd -T1 -1`.
 * **Checksum Verification Command:**
   ```bash
-  ssh neko@10.0.0.212 "cd /mnt/250GB-SSD/backup/2026-10-14 && sha256sum -c SHA256SUMS"
+  ssh neko@192.0.2.10 "cd /mnt/250GB-SSD/backup/2026-10-14 && sha256sum -c SHA256SUMS"
   ```
   *Expected Output:*
   ```text
@@ -434,7 +434,7 @@ Complete this checklist on the morning of October 17, 2026, before leaving for t
 * **Developer Host Offloaded Backup Location:**
   Sync from cyberdeck to workstation before packing:
   ```bash
-  rsync -avz --bwlimit=5000 neko@10.0.0.212:/mnt/250GB-SSD/backup/2026-10-14/ ~/cyberdeck-golden-backup/
+  rsync -avz --bwlimit=5000 neko@192.0.2.10:/mnt/250GB-SSD/backup/2026-10-14/ ~/cyberdeck-golden-backup/
   ```
 
 ---

@@ -346,9 +346,9 @@ def deploy_queued_changes(queue: dict[str, Any]) -> dict[str, Any]:
                     "continue": True,
                     "systemMessage": f"[SYNC FAILED]\n{out[:500]}",
                 }
-            pi_host = env("PI_HOST", "10.0.0.212")
+            pi_host = env("PI_HOST", "192.0.2.10")
             pi_user = env("PI_USER", "root")
-            key_path = env("DEFAULT_KEY_PATH", str(Path.home() / ".ssh" / "id_rsa"))
+            key_path = env("DEFAULT_KEY_PATH", str(Path.home() / ".ssh" / "id_ed25519"))
             ssh_cmd = [
                 "ssh",
                 "-i",

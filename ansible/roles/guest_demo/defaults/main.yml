@@ -2,8 +2,9 @@
 # Defaults for guest_demo role (Phase 5 public demonstration containment)
 
 guest_user: "guest"
-# SHA-512 crypt hash for password "guest" (salt: cyberdeck)
-guest_password_hash: "$6$cyberdeck$mhxfwJiTcuG/BQtgSXTPRIgsDR7oxH1Q4e8Ji.bQIWwfkgoYbS7kNjHYUzXHFpkIh2c/Q79h9OEkjBejDKxfW."
+# SHA-512 crypt hash for the guest demo account. Supply this at deploy time via
+# Ansible Vault or --extra-vars; never commit a plaintext credential hash.
+guest_password_hash: ""
 
 guest_home: "/home/guest"
 guest_tmpfs_size: "8M"

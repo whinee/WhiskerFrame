@@ -15,8 +15,7 @@ uv_bin: /root/.local/bin/uv
 
 # Single source of truth for storage: read the committed .whiskerframe.yaml the
 # same file scripts/config.py:load_yaml_config reads. Avoids hardcoding the mount
-# point in two places (the /mnt/storage vs /mnt/250GB-SSD drift). Controller-side
-# parse — no Pi python needed.
+# point in two places. Controller-side parse — no Pi python needed.
 whiskerframe_cfg: "{{ lookup('file', inventory_dir + '/../.whiskerframe.yaml') | from_yaml }}"
 ssd_mount_point: "{{ whiskerframe_cfg.storage.mount_point }}"
 ssd_device_uuid: "{{ whiskerframe_cfg.storage.device_uuid }}"

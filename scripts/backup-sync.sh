@@ -4,9 +4,9 @@
 
 set -euo pipefail
 
-DEST_DIR="${CYBERDECK_BACKUP_DEST:-/home/lyra/backups/cyberdeck-pi}"
-SSH_KEY="${CYBERDECK_SSH_KEY:-/home/lyra/.ssh/id_rsa}"
-PI_HOST="${CYBERDECK_PI_HOST:-root@10.0.0.212}"
+DEST_DIR="${CYBERDECK_BACKUP_DEST:-${HOME}/backups/cyberdeck-pi}"
+SSH_KEY="${CYBERDECK_SSH_KEY:-${HOME}/.ssh/id_ed25519}"
+PI_HOST="${CYBERDECK_PI_HOST:-root@192.0.2.10}"
 REMOTE_SRC="${CYBERDECK_REMOTE_SRC:-/mnt/250GB-SSD/backup/2026-10-14/sdcard-mmcblk0.img.zst}"
 LOCAL_FILE="${DEST_DIR}/sdcard-mmcblk0.img.zst"
 LOG_FILE="${DEST_DIR}/rsync-thermal.log"

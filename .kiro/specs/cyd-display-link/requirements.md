@@ -16,7 +16,7 @@ The drawing API is modeled on imagesmacker 7.0.0 (anchors, coordinates, multilin
 
 - **CYD**: Cheap Yellow Display; an ESP32 microcontroller board paired with an ILI9341 TFT display, connected to the Pi Host by USB-serial.
 - **CYD_Firmware**: The custom C++ firmware (Arduino framework + TFT_eSPI library) authored in this project that runs on the CYD, parses Drawing Commands, and renders them.
-- **Pi_Host**: The Raspberry Pi at address 10.0.0.212 that runs the Host_Library and sends Drawing Commands to the CYD over serial.
+- **Pi_Host**: The Raspberry Pi at address 192.0.2.10 that runs the Host_Library and sends Drawing Commands to the CYD over serial.
 - **Host_Library**: The uv-managed Python package in this project that builds and sends Drawing Commands and optionally renders host-side previews.
 - **Command_Builder**: The component of the Host_Library that computes anchors, coordinates, and geometry and serializes Drawing Commands, with no imaging-library dependency.
 - **Preview_Renderer**: The optional Pillow-based component of the Host_Library that renders a host-side preview mirroring the imagesmacker drawing model.
@@ -94,7 +94,7 @@ The drawing API is modeled on imagesmacker 7.0.0 (anchors, coordinates, multilin
 
 #### Acceptance Criteria
 
-1. THE workflow SHALL connect to the Pi_Host at 10.0.0.212 as user root using the SSH key at /home/lyra/.ssh/id_rsa.
+1. THE workflow SHALL connect to the Pi_Host at 192.0.2.10 as user root using the SSH key at ~/.ssh/id_ed25519.
 2. THE workflow SHALL verify that python3, pip, and pyserial are present on the Pi_Host.
 3. IF one or more of python3, pip, or pyserial is absent on the Pi_Host, THEN THE workflow SHALL report only the specific absent component or components among {python3, pip, pyserial} and SHALL continue the normal verification flow.
 

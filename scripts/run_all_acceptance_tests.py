@@ -2,7 +2,7 @@
 """
 WhiskerFrame Cyberdeck Acceptance Test Suite Orchestrator.
 
-Orchestrates and asserts all 12 Acceptance Test Plans (ATPs) defined in
+Orchestrates and asserts all 13 Acceptance Test Plans (ATPs) defined in
 docs/dev/feature-inventory-and-acceptance-tests.md across all subsystems:
   - ATP-01: Terminal Live Login & PAM su Authentication (Terminal Core)
   - ATP-02: Sticky Ctrl Latch & SK6812 NeoPixel Yellow Feedback (CardKB Input)
@@ -16,6 +16,7 @@ docs/dev/feature-inventory-and-acceptance-tests.md across all subsystems:
   - ATP-10: Coprocessor Binary Image Blitting & Grid Repaint (Coprocessor Blitting)
   - ATP-11: Multi-PTY Terminal Workspaces & CardKB Switching Chords (Workspaces)
   - ATP-12: Offline Documentation Helper (Offline Docs)
+  - ATP-13: Three-Tier Power Profiles & Sensory Audio Overload Mitigation
 
 Executes all verification suites, asserts criteria, generates a durable summary report
 in docs/dev/acceptance-test-report.md, and asserts a 100% pass rate.
@@ -1197,13 +1198,13 @@ def generate_markdown_report(results: list[ATPResult], total_time_s: float) -> s
 # -----------------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Run WhiskerFrame cyberdeck acceptance test suites for all 12 ATP criteria."
+        description="Run WhiskerFrame cyberdeck acceptance test suites for all 13 ATP criteria."
     )
     parser.add_argument(
         "--atp",
         type=str,
         default="",
-        help="Comma-separated ATP IDs or numbers to run (e.g. '1,6,11' or 'ATP-01,ATP-04'). Default: all 12.",
+        help="Comma-separated ATP IDs or numbers to run (e.g. '1,6,11' or 'ATP-01,ATP-04'). Default: all 13.",
     )
     parser.add_argument(
         "--report-path",
@@ -1229,7 +1230,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--list",
         action="store_true",
-        help="List all 12 ATP definitions and exit.",
+        help="List all 13 ATP definitions and exit.",
     )
     parser.add_argument(
         "-v", "--verbose",
