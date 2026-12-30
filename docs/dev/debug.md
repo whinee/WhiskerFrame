@@ -10,7 +10,7 @@ same command wrapped from your workstation over SSH.
 
 ## Identifying facts for this build
 
-- Pi host: `root@10.0.0.212`, key `/home/lyra/.ssh/id_rsa`, deploy path
+- Pi host: `root@192.0.2.10`, key `~/.ssh/id_ed25519`, deploy path
     `/opt/cyd-display-link`
 - Pi venv Python: `/opt/cyd-display-link/pi/.venv/bin/python`
 - UPS: INA219 on `/dev/i2c-1` at address `0x41` (3S pack, 9.0-12.6 V)
@@ -23,7 +23,7 @@ Define this once in your shell; every Pi command below can be run as
 `$PI "<command>"`:
 
 ```sh
-PI="ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 -C"
+PI="ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 -C"
 ```
 
 Example:
@@ -525,7 +525,7 @@ Print the resolved values:
 WHISKERFRAME_DEBUG=1 uv run python -c "
 import sys; sys.path.insert(0,'scripts')
 from config import env, load_yaml_config
-print('PI_HOST        =', env('PI_HOST', '10.0.0.212'))
+print('PI_HOST        =', env('PI_HOST', '192.0.2.10'))
 print('DEFAULT_VENV_PATH =', env('DEFAULT_VENV_PATH', '/opt/cyd-display-link/pi/.venv'))
 print('yaml keys      =', sorted(load_yaml_config().keys()))
 "

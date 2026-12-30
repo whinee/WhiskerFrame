@@ -7,7 +7,7 @@
 +        "hooks": [
 +          {
 +            "type": "command",
-+            "command": "/home/lyra/.config/agent-policy/bin/spec-interview-guard",
++            "command": "~/.config/agent-policy/bin/spec-interview-guard",
 +            "timeout": 15
 +          }
 +        ]

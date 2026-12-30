@@ -108,7 +108,7 @@ To prevent Pi Wi-Fi saturation and thermal elevation, throttle transfer to 5 MB/
 rsync -avP --bwlimit=5M \
   -e "ssh -i ~/.ssh/id_ed25519" \
   ~/cyberdeck-zim/*.zim \
-  neko@10.0.0.212:/mnt/250GB-SSD/kiwix/
+  neko@192.0.2.10:/mnt/250GB-SSD/kiwix/
 ```
 
 ### 3.5 Storage Location & BTRFS Optimization

@@ -1,6 +1,6 @@
 # Morning Report — 2026-10-07
 
-Overnight autonomous session on the Pi (`10.0.0.212`) + external SSD. Here is what
+Overnight autonomous session on the Pi (`192.0.2.10`) + external SSD. Here is what
 you woke up to, what needs you, and what was decided without you. Full blow-by-blow
 in `docs/overnight-log.md`; the *why* behind each call in `docs/dev/ai-decisions.md`
 (DEC-W12, DEC-W13).

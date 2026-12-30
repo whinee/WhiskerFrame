@@ -77,7 +77,7 @@ Each test plan defines the preconditions, step-by-step commands, expected output
 * **Pass / Fail Criteria:**
   * **PASS:** Login screen accepts keystrokes, masks password with `*`, spawns unprivileged shell as `guest`, renders `g~ `, and clean logout returns to user picker.
   * **FAIL:** Display freezes, password echoes in plaintext, authentication fails with valid credentials, or logout fails to restore the login view.
-* **Rollback:** `ssh root@10.0.0.212 "systemctl restart terminal.service"`
+* **Rollback:** `ssh root@192.0.2.10 "systemctl restart terminal.service"`
 
 ---
 
@@ -260,7 +260,7 @@ Each test plan defines the preconditions, step-by-step commands, expected output
 * **Pass / Fail Criteria:**
   * **PASS:** Telemetry JSON is fresh (<5s old), voltage and percentage are within physical 3S cell bounds, thermals report accurately.
   * **FAIL:** Values stuck/frozen, I2C bus error causes daemon crash, or JSON file missing.
-* **Rollback:** `ssh root@10.0.0.212 "systemctl restart battery-monitor.service"`
+* **Rollback:** `ssh root@192.0.2.10 "systemctl restart battery-monitor.service"`
 
 ---
 

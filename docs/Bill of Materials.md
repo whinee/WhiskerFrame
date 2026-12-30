@@ -1,14 +1,12 @@
 # WhiskerFrame Bill of Materials
 
-Nyahallo!
+Bill of materials and sourcing notes for the WhiskerFrame v0 demonstrator.
+
 ## Table of Contents
 
 ```table-of-contents
 ```
 
-## Reminder to Self
-
-- Before posting, apply to become a Shopee Affliate, then replace the links with Affliate Links
 ## Missing Components
 
 Sorted by Priority
@@ -79,7 +77,7 @@ Sorted by Priority
 - USB-C PD Decoy for charging UPS module
 - Ideal Diode to Accept both charging from 3S charger or USB-C
 - eFuse (https://shopee.ph/search?keyword=ptc%20fuse), Thermal Fuse, Reverse Current Protection
-- Module Connector (idk what this should be yet)
+- Module Connector (TBD)
 - LoRa
 
 Sorted by Priority
@@ -121,7 +119,7 @@ Two displays on top of each other!!!
 
 
 - Voltage and Current Protection for Module Connection
-- Mini CD reader :3 :3 :3
+- Mini CD reader
 
 ## Parts on Hand
 
@@ -264,31 +262,9 @@ https://www.thingiverse.com/thing:3359571 (CKB_119t.stl)
 
 https://www.printables.com/model/1512657-modular-cardkb-keyboard-case
 
-#### Message to Self
+#### CAD Source Note
 
-You stupid fuck! Extract `CKB_119t` from `CKB_119_.stp` in https://www.thingiverse.com/thing:3359571, and then modify that. Take down your earlier remix to save yourself from embarassment from a wider audience. Thank me (or your past self later).
-
-#### Future Direct Message to N602 (Creator of CKB_119t)
-
-Greetings and Good Day! I am Lyra Phasma (an alias or a nickname). I am from the Philippines and currently living in the mentioned country. I have intentionally written some of my words in doublets in order to avoid confusion, in case that you needed to translate this. I hope that the mentioned action does not create further confusion.
-
-For context, I am making and building a Cyberdeck. Added and included to this Cyberdeck is a CardKB. It needs a cover. I have seen your frame and key-top for M5Stack CardKB 3D model and design, and I would like to modify it.
-
-Once I am finished and done with this work and endeavour, I wish and plan to sell a set or kit of this Cyberdeck available to the Philippine population, and if fortunate and successful, to the wider, Global population.
-
-In which case, I would like to inquire and ask the following:
-
-I have remixed and modified your 3D model and design, specifically the CKB_119t.stl, and posted it here: https://www.thingiverse.com/thing:7380607. I am planning to 3D print the mentioned modified 3D model and design, and then sell the mentioned 3D print to the Philippine population, and if possible, even to the Global population.
-
-I saw and read on your 3D model design page that the mentioned item is licensed under CC BY-SA (Creative Commons Attribution-ShareAlike 4.0 International License). This means that legally, I am allowed to modify, manufacture, build, and create products from the mentioned licensed items. However, I need to attribute you and your work, and I also need to share and give away my remixed and modified version of your licensed items to the public.
-
-However, I feel an ethical and moral obligation to still ask you for your personal permission before doing the mentioned action. With that said, I would like to sincerely and with utmost respect, ask for your permission to be able to sell said remixed and modified version of your licensed item to the public.
-
-I am really grateful and thankful to have creators, builders, and inventors like you who release and share their work with the public. Thank you for considering this at all. I hope that you understand that whether you give your permission to do the mentioned action or not, I will respect said decision.
-
-With deepest and utmost respect,
-
-Lyra Phasma, your local shoujo neko hacker :3
+The `CKB_119t` key-top is derived from `CKB_119_.stp` from [Thingiverse Thing 3359571](https://www.thingiverse.com/thing:3359571). See [`docs/NOTICE.md`](NOTICE.md) for the current remix lineage, attribution, and correspondence record.
 
 #### Tweets to n602
 

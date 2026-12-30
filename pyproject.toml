@@ -1,19 +1,23 @@
 [project]
 name = "whiskerframe"
-license = "MIT"
+license = "MPL-2.0"
 version = "0.1.0"
-description = "None"
-readme = "docs/README.md"
+description = "WhiskerFrame v0 cyberdeck terminal, protocol, and hardware-control library for Raspberry Pi Zero 2W and ESP32 CYD"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.10.6",
 ]
 
-maintainers = [
-    { name = "whinyaan", email = "whinyaan@disroot.org" },
+authors = [
+    { name = "Lyra Solutions" },
 ]
-keywords = ["utility"]
+maintainers = [
+    { name = "Lyra Solutions" },
+]
+keywords = ["cyberdeck", "raspberry-pi", "esp32", "embedded", "terminal"]
 classifiers=[
+    "Intended Audience :: End Users/Desktop",
     "Intended Audience :: Developers",
     "Natural Language :: English",
     "Operating System :: OS Independent",
@@ -25,10 +29,10 @@ preview = ["pillow>=10"]
 serial = ["pyserial>=3.5"]
 
 [project.urls]
-homepage = "https://github.com/whinee/AllTheUtils"
-repository = "https://github.com/whinee/AllTheUtils"
-documentation = "https://github.com/whinee/AllTheUtils/tree/main/docs"
-"Bug Tracker" = "https://github.com/whinee/AllTheUtils/issues"
+homepage = "https://github.com/whinee/WhiskerFrame"
+repository = "https://github.com/whinee/WhiskerFrame"
+documentation = "https://github.com/whinee/WhiskerFrame/tree/main/docs"
+"Bug Tracker" = "https://github.com/whinee/WhiskerFrame/issues"
 
 
 [dependency-groups]

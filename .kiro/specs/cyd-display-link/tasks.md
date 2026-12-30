@@ -183,7 +183,7 @@ All Python targets ruff/black/mypy strict (Req 12.2, `lint-and-fix` rule), lives
     - Pure function: given presence flags over {python3, pip, pyserial}, report only
       the specific absent components and continue the normal verification flow (do not
       halt on a single missing component)
-    - SSH to `10.0.0.212` as `root` with key path `/home/lyra/.ssh/id_rsa` (path only,
+    - SSH to `192.0.2.10` as `root` with key path `~/.ssh/id_ed25519` (path only,
       never read/log key contents); run `python3 --version`, `pip --version`,
       `python3 -c "import serial"`; read-only
     - _Requirements: 6.1, 6.2, 6.3_

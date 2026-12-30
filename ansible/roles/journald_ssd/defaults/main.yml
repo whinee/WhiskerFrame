@@ -4,7 +4,7 @@
 # NOTE: ssd_mount_point is normally provided by group_vars/cyberdeck.yml, derived
 # from .whiskerframe.yaml (storage.mount_point). This value is only a last-resort
 # fallback if that lookup is unavailable; group_vars wins.
-ssd_mount_point: /mnt/storage
+ssd_mount_point: /mnt/250GB-SSD
 # Journald persistent store location on the SSD.
 journald_dir: "{{ ssd_mount_point }}/log/journal"
 # Cap persistent journal size (SD/SSD wear + bounded disk use).

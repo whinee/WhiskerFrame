@@ -7,7 +7,6 @@
       <trans-unit xml:space="preserve" id="init.choose_language">
         <source>Choose language</source>
         <target state="translated">Choose language</target>
-        <note from="weblate">I hope this appears in the CI/CD :3 :3 :3</note>
       </trans-unit>
       <trans-unit xml:space="preserve" id="prompt.answer">
         <source>Answer</source>

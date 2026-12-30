@@ -29,7 +29,7 @@ a 2-character anchor model (`[lmr][tmb]`), rectangle coordinate representations
 
 ```mermaid
 flowchart LR
-    subgraph Pi["Pi_Host (10.0.0.212)"]
+    subgraph Pi["Pi_Host (192.0.2.10)"]
         CB["Command_Builder<br/>(pure, no Pillow)"]
         PR["Preview_Renderer<br/>(optional, Pillow)"]
         TX["Serial transport"]
@@ -340,7 +340,7 @@ symlinks are preferred in the report because they are stable across reboots.
 
 ### Pi connectivity and environment verification
 
-- Connect over SSH to `10.0.0.212` as `root` using key `/home/lyra/.ssh/id_rsa`
+- Connect over SSH to `192.0.2.10` as `root` using key `~/.ssh/id_ed25519`
   (Req 6.1). The key is referenced by path only; its contents are never read or logged.
 - Verify `python3`, `pip`, and `pyserial` on the Pi (Req 6.2) via
   `python3 --version`, `pip --version`, `python3 -c "import serial"`.

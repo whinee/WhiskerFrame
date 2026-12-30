@@ -383,9 +383,9 @@ def main() -> int:
     parser.add_argument("--baud", type=int, default=115200, help="Serial baud rate")
     parser.add_argument("--scale", type=int, default=2, help="Display scale factor for preview window")
     parser.add_argument("--mock", action="store_true", help="Run in explicit mock/demo mode without physical device")
-    parser.add_argument("--host", default="", help="Remote Pi host (e.g. 10.0.0.212) for live SSH mirror streaming")
+    parser.add_argument("--host", default="", help="Remote Pi host (e.g. 192.0.2.10) for live SSH mirror streaming")
     parser.add_argument("--user", default="root", help="SSH user for live mirror")
-    parser.add_argument("--key", default=os.path.expanduser("~/.ssh/id_rsa"), help="SSH private key path")
+    parser.add_argument("--key", default=os.path.expanduser("~/.ssh/id_ed25519"), help="SSH private key path")
     parser.add_argument("--socket-path", default="/tmp/whiskerframe_mirror.sock", help="Remote mirror socket path on Pi")
     args = parser.parse_args()
 

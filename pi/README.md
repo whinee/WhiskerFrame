@@ -20,8 +20,8 @@ same "spec drives the install" idea as the rest of this project.
 
    ```sh
    rsync -av --exclude-from=pi/deploy-exclude.txt \
-       -e "ssh -i /home/lyra/.ssh/id_rsa" \
-       ./ root@10.0.0.212:/opt/cyd-display-link/
+       -e "ssh -i ${DEFAULT_KEY_PATH}" \
+       ./ ${PI_USER}@${PI_HOST}:/opt/cyd-display-link/
    ```
 
    `pi/deploy-exclude.txt` keeps AI agent rules (`.agents/`, `.kiro/`, `.cursor/`,
@@ -31,7 +31,7 @@ same "spec drives the install" idea as the rest of this project.
 2. On the Pi, provision with the bootstrap script:
 
    ```sh
-   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 \
+   ssh -i "${DEFAULT_KEY_PATH}" "${PI_USER}@${PI_HOST}" \
        "cd /opt/cyd-display-link/pi && ./bootstrap.sh"
    ```
 
@@ -55,7 +55,7 @@ uv run python -c "import sys; sys.path.insert(0,'scripts'); import pi_env_check 
 ## Run a drawing command on the Pi
 
 ```sh
-ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 \
+ssh -i "${DEFAULT_KEY_PATH}" "${PI_USER}@${PI_HOST}" \
     "cd /opt/cyd-display-link/pi && uv run python -c \"
 from whiskerframe import XYWH, CommandBuilder, TextStyle, serialize
 from whiskerframe.transport import SerialTransport

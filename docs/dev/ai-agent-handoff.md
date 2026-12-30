@@ -7,7 +7,7 @@ exact live hardware state, and the conventions you MUST follow.
 ## 0. TL;DR / current live state
 
 - **Session Context:** Lead Orchestrator: Full-Spec Implementation, Hardware Deployment & v0.1.0 Release Candidate Verification.
-- **Target:** Raspberry Pi Zero 2W (`pi-midori-neko`, `root@10.0.0.212`, key auth). Uptime 11h+, cold boot healthy, load <0.1, 207MB available RAM.
+- **Target:** Raspberry Pi Zero 2W (`pi-midori-neko`, `root@192.0.2.10`, key auth). Uptime 11h+, cold boot healthy, load <0.1, 207MB available RAM.
 - **Hardware State:** Pi up, persistent journal active, terminal.service running live on CYD serial & CardKB, battery at 12.42V (95%).
 - **Current Task:** v0.1.0 Release Candidate Validated & Deployed to Live Pi. Awaiting operator push and release tag authorization.
 - **Last RESULT:** [2026-10-16T13:15Z] Live Hardware Sync & Gate Verification: Synced all binaries (`wf`, `power-profile`, `profile`, `workspace`), rebuilt and installed `whiskerframe 0.1.0` in Pi venv, updated goodbye systemd units; verified `wf` CLI on live hardware; 238 unit/property tests green; 5/5 stress/endurance tests green; E2E user journey green; 10/10 CI/CD release pipeline gates green; 83/83 master requirements reconciled in matrix with 100% path verification; 24 commits clean on `agent/2026-10-07-initial`.
@@ -159,11 +159,11 @@ cyd_factory_backup.bin     # VALIDATED 4MiB CYD factory flash backup (DO NOT DEL
   `sed -i -e "s/#GatewayPorts no/GatewayPorts yes/" /etc/ssh/sshd_config`;
   `sed -i -e "s/#PermitRootLogin prohibit-password/PermitRootLogin yes/" /etc/ssh/sshd_config`;
   `systemctl restart sshd`. THEN from the programmer: `ssh-keygen -t rsa -b 4096`
-  (only if no key) + `ssh-copy-id -i ~/.ssh/id_rsa.pub root@10.0.0.212`.
+  (only if no key) + `ssh-copy-id -i ~/.ssh/id_rsa.pub root@192.0.2.10`.
 - SECURITY: `PermitRootLogin yes` + `GatewayPorts yes` WEAKEN SSH — document the
   tradeoff WITH security considerations (user explicitly asked).
 - Recommend a router static-IP reservation first; also write a script pinning the
-  Pi to `10.0.0.212` (use the `PI_HOST` env var). Teach setting env vars in `.env`.
+  Pi to `192.0.2.10` (use the `PI_HOST` env var). Teach setting env vars in `.env`.
 
 ### 5.5 CardKB "terminal" (DONE as the CYD terminal — confirm it matches intent)
 
@@ -206,7 +206,7 @@ Flashing is done ON THE PI with esptool in the Pi venv (CYD serial is on the Pi)
   `.whiskerframe.example.yaml` = committed template; loader falls back to the
   example on a fresh clone. Same for `.env`/`.env.example`. Change config SHAPE in
   BOTH files.
-- **Deploy to Pi:** `rsync -a --exclude-from=pi/deploy-exclude.txt -e "ssh -i /home/lyra/.ssh/id_rsa" ./ root@10.0.0.212:/opt/cyd-display-link/`. After changing
+- **Deploy to Pi:** `rsync -a --exclude-from=pi/deploy-exclude.txt -e "ssh -i ~/.ssh/id_ed25519" ./ root@192.0.2.10:/opt/cyd-display-link/`. After changing
   `whiskerframe/`, REINSTALL on the Pi:
   `ssh ... "cd /opt/cyd-display-link/pi && uv pip install --reinstall-package whiskerframe ."` (the venv holds a built wheel, not source).
 - **Firmware<->host protocol stays in sync.** `protocol.py` struct formats ==
@@ -258,7 +258,7 @@ Flashing is done ON THE PI with esptool in the Pi venv (CYD serial is on the Pi)
   `Environment=WHISKERFRAME_DEBUG=1` -> restart -> `journalctl -u terminal -f`.
 - Battery: `ssh ... "cat /run/battery_monitor/status.json"`.
 - I2C: `ssh ... "i2cdetect -y 1"` (expect 41), `"i2cdetect -y 0"` (expect 5f).
-- SSH shortcut used in docs: `PI="ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 -C"` then `$PI "cmd"`.
+- SSH shortcut used in docs: `PI="ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 -C"` then `$PI "cmd"`.
 
 ## 10. Spec + decision provenance
 
@@ -275,7 +275,7 @@ Good luck. Keep it reproducible, keep it field-robust, never brick the sealed de
 ## 2026-10-06 23:01 UTC — Lead Orchestrator (Antigravity) — Session Initialization and Roadmap Triage
 
 ### (a) What I have done
-- Grounded system facts against the live hardware via SSH (`root@10.0.0.212`):
+- Grounded system facts against the live hardware via SSH (`root@192.0.2.10`):
   - Target host online: load 0.03, memory 416 MB (203 MB available), swap 415 MB zram.
   - Core services verified active: `terminal.service`, `battery-monitor.service`, `log2ram.service`.
   - Storage verified: `/mnt/250GB-SSD` mounted on `/dev/sda1` (`ext4`, 229 GB free, 1% used).
@@ -294,7 +294,7 @@ None. The cyberdeck host is healthy, and all deployed services are running clean
   - Files involved: `ansible/roles/memory_safety/`, `ansible/roles/native_services/`, systemd unit templates.
   - Acceptance criteria: earlyoom running, swapfile active, services operational within the 416MB RAM envelope.
 - [ ] TSK-05: Offline network automation:
-  - Configure `iwd` client mode with reserved static IP (`10.0.0.212`) when known networks are present.
+  - Configure `iwd` client mode with reserved static IP (`192.0.2.10`) when known networks are present.
   - Configure self-hosted fallback AP (`hostapd` + `dnsmasq`) when disconnected.
   - Acceptance criteria: Pi auto-connects to known Wi-Fi; raises independent AP when unreachable.
 - [ ] SSH bootstrap & static IP documentation:
@@ -314,7 +314,7 @@ Presented active triage fork:
 **Question**: (Recovered state instructions)
 **Answer**:
 A: git public key (public only):
-`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK24+yUzdeVn5HXlCQ8sKE+ahrR4URaiV2YNrBVLrEGu lyra@cezanne-shiroi-neko`
+`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK24+yUzdeVn5HXlCQ8sKE+ahrR4URaiV2YNrBVLrEGu lyra@cyberdeck.local`
 Create `ansible/host_vars/cyberdeck/vault.yml` yourself, encrypt it. Generate a random vault password to `~/.config/whiskerframe/` (chmod 600, outside repo, gitignored). Report the path only, never print it. Don't ask me to create files.
 
 **ID**: Q-002
@@ -451,28 +451,28 @@ INTENT: [2026-10-07] Executing orchestration push-prep wave:
 Scanned all outgoing commits and blobs (`main..HEAD`) with `gitleaks` and diff regexes:
 
 * **IPs/Subnets:**
-  - `10.0.0.212` (RFC1918)
+  - `192.0.2.10` (RFC1918)
   - `192.168.4.1`, `192.168.4.10`, `192.168.4.100` (RFC1918)
   - `127.0.0.1`, `0.0.0.0`, `255.255.255.0`
 * **Emails & Formatted Accounts:**
-  - `whinyaan@gmail.com` (Commit Author Email — across all 15 local commits)
+  - `redacted@example.com` (Commit Author Email — across all 15 local commits)
   - `whi~nyaan!` (Commit Author Name)
-  - `lyra@cezanne-shiroi-neko` (in docs/dev/ai-decisions.md)
-  - `root@10.0.0.212`, `root@pi-midori-neko` (in docs/dev/ai-decisions.md)
+  - `lyra@cyberdeck.local` (in docs/dev/ai-decisions.md)
+  - `root@192.0.2.10`, `root@pi-midori-neko` (in docs/dev/ai-decisions.md)
   - `operator@example`, `operator@dev` (Dummy vault/doc strings)
   - `systemd-zram-setup@zram0.service`, `syncthing@neko` (systemd instances)
 * **Usernames in Absolute Paths:**
   - `/home/neko`
-  - `/home/lyra`
+  - `~`
 * **Secrets/Credentials/Tokens:** 
   - `gitleaks` found `0 leaks`.
   - Regex revealed NO real passwords, keys, or NetBird setup tokens. The only matching words (`secret`, `token`, `password`) are variable signatures, configuration keys like `password_mask: "*"`, comments, or dummy values.
 * **Personal chat in docs:** No overly personal chatter or verbatim unedited dumps identified. Documents are structured technical summaries.
 
-**Push Status:** 🛑 **STOPPED**. Pre-approval was only for RFC1918 IPs, absolute paths with the username, and the *GitHub noreply* email. The audit found `whinyaan@gmail.com` (a standard Gmail, not a noreply address), `whi~nyaan!` (author name), and `lyra@cezanne-shiroi-neko`.
+**Push Status:** 🛑 **STOPPED**. Pre-approval was only for RFC1918 IPs, absolute paths with the username, and the *GitHub noreply* email. The audit found `redacted@example.com` (a standard Gmail, not a noreply address), `whi~nyaan!` (author name), and `lyra@cyberdeck.local`.
 
 ### Q: Open Request - Identity Override
-The outgoing commits are authored by `whi~nyaan! <whinyaan@gmail.com>`. Does this need to be rewritten to a GitHub noreply address, or are you OK pushing with `whinyaan@gmail.com`? (Also confirm `lyra@...` strings are OK). Once confirmed, I will run the push.
+The outgoing commits are authored by `whi~nyaan! <redacted@example.com>`. Does this need to be rewritten to a GitHub noreply address, or are you OK pushing with `redacted@example.com`? (Also confirm `lyra@...` strings are OK). Once confirmed, I will run the push.
 
 
 ## Q: 2026-10-07 - Push Authorization
@@ -694,10 +694,10 @@ RESULT: [2026-10-14] Steering Sections A, B, C Completed:
 2. Section B: Pushed history confirmed (11 commits on origin); cleanly untracked `docs/dev/spec-interview` from git index (`git rm -r --cached`); added interview and archive directories to `.gitignore`. Working tree files preserved.
 3. Section C: Built and deployed `spec-interview-guard` and `spec-interview-restore` (mode 0555). Created proposed adapter settings in `docs/dev/proposed-settings/`. Ran `/tmp/test-spec-interview-guard.sh`: 16/16 test assertions passed. Committed in `8d3c4e9`.
 4. Docs Triad synced: DEC-W24 logged in `docs/dev/ai-decisions.md`, `docs/dev/changelog.md` updated, handoff updated.
-5. Current blocker: Pi Zero 2W target (`10.0.0.212`) was offline/unreachable awaiting operator reboot.
+5. Current blocker: Pi Zero 2W target (`192.0.2.10`) was offline/unreachable awaiting operator reboot.
 
 INTENT: [2026-10-14T08:35Z] Unattended Run - Phase 1 Read-Only Blocker Survey:
-1. Ground facts on target Pi Zero 2W (`10.0.0.212`) over SSH without modifying system state.
+1. Ground facts on target Pi Zero 2W (`192.0.2.10`) over SSH without modifying system state.
 2. Inspect prior boot journal, power metrics (INA219), throttling, temperature, earlyoom, USB resets.
 3. Investigate root cause of "radio off after boot" across kernel options, rfkill, NM state, regulatory domain.
 4. Verify time subsystem, storage/btrfs stats, memory/swap, and all active/failed services.
@@ -796,7 +796,7 @@ STATUS: [2026-10-14T10:43Z] Checkpoint Push Executed:
 
 INTENT: [2026-10-15T00:00Z] Orchestration Wave 1 — Host Parallel Workstreams & Pi Lane Setup:
 1. Verify repository state, branch `agent/2026-10-07-initial`, presence of `0.md` (read-only).
-2. Pi Lane: Poll 10.0.0.212 with backoff. Once up, run read-only boot survey (uptime, throttled, temp, free -m, failed units, journal -b -1 tail).
+2. Pi Lane: Poll 192.0.2.10 with backoff. Once up, run read-only boot survey (uptime, throttled, temp, free -m, failed units, journal -b -1 tail).
 3. WS-1 (Guest Login): Update terminal config to include guest, add demo login hint ("guest / guest"), prepare end-to-end PTY login simulation tests.
 4. WS-2 (Ctrl Latch & Cheat Sheet): Inspect reader.py byte table, choose Fn-layer chord, implement sticky Ctrl latch with 3s timeout & cursor cell recolor, add unit tests & probe, author docs/dev/keyboard-cheatsheet.md, add keys CLI.
 5. WS-3 (Goodbye Screen & Firmware Sleep): Move doodles from assets/images/cess/ to assets/images/lyra/ with README; build goodbye splash compositing & shutdown hook; prepare additive firmware sleep opcode (0x06).
@@ -808,7 +808,7 @@ INTENT: [2026-10-15T00:00Z] Orchestration Wave 1 — Host Parallel Workstreams &
 11. WS-9 (Hygiene): Verify spec-interview-guard, verify git status & hooks.
 
 RESULT: [2026-10-15T00:04Z] Pi Cold Boot Survey Completed:
-1. Pi Zero 2W ping online at 10.0.0.212; uptime 1m; throttled=0x0; 0 failed systemd units.
+1. Pi Zero 2W ping online at 192.0.2.10; uptime 1m; throttled=0x0; 0 failed systemd units.
 2. Cold boot SoC temp 52.6°C (stabilized at 52.0°C idle). Free memory 167MB available, 921MB swap available.
 3. INA219 battery telemetry fresh: 12.42V (95% SoC), float charge.
 4. Persistent journal directory verified mounted and receiving entries on /mnt/250GB-SSD/log/journal.
@@ -923,7 +923,7 @@ RESULT: [2026-10-16T01:10Z] Full-Throttle Hardening Wave Completed:
 1. **WS-C (Firmware Attended Flash & Hardware Sleep):** Full 4MB SPI flash backed up to `/mnt/250GB-SSD/backup/cyd/cyd_current_backup_20261016.bin` (SHA256: `97ab1787466edf67d834841a00bb07af89bd32833d40358989dd88c3a7a08837`). Flashed PlatformIO build `firmware_20261016.bin` to `0x10000` at 230,400 baud. Zero boot panics. Live serial sleep/wake tested on physical CYD panel.
 2. **WS-D (Reliability & Fault-Injection):** Authored `scripts/reliability/` (10k PTY soak test, 50-cycle PAM login loop, sticky Ctrl latch property tests, serial drop/reconnect tests, net-heal drill). 57/57 unit and property tests passing in 17s.
 3. **WS-E (Stage Manual & Demo Polish):** Authored `docs/dev/demo-day.md` (3-minute dialogue script, 53-col printable CardKB cheat sheet, Failure Playbooks A-F, gear checklist, diagnostic flowchart). Interactive demo utility `pi/bin/demo` and font 5 (8x12, 40x20 grid) wired into `RESIZE_SIZES`.
-4. **WS-F (Supervised Golden Backup):** Transferred `SHA256SUMS`, `boot-firmware.tar.gz`, `mmcblk0-partition-table.sfdisk` to dev host (`/home/lyra/backups/cyberdeck-pi/`); verified sha256. Staged 570MB of `sdcard-mmcblk0.img.zst` with `--partial`; thermally paused when Pi hit 72.5°C to protect hardware.
+4. **WS-F (Supervised Golden Backup):** Transferred `SHA256SUMS`, `boot-firmware.tar.gz`, `mmcblk0-partition-table.sfdisk` to dev host (`~/backups/cyberdeck-pi/`); verified sha256. Staged 570MB of `sdcard-mmcblk0.img.zst` with `--partial`; thermally paused when Pi hit 72.5°C to protect hardware.
 5. **WS-G (Offline Documentation):** Installed `python3-doc` and `w3m` on Pi; verified `wiki ls`, `wiki echo`, `wiki math` <=53 cols; Kiwix staged for off-line laptop sync.
 6. **WS-H (Triad Specification Alignment):** Refactored `product-requirements.md` (tagged `[v0]`, `[v1]`, `[v2+]`), `architecture.md` (bus hierarchy, memory ceilings, physics calculations), and wire protocol opcode `0x06`.
 7. **WS-I (Network UX & NetBird Staging):** Hardened `pi/bin/wifi` (captive portal detection, 802.1X guidance); authored `docs/dev/network-access.md`; created modular `ansible/roles/netbird/` and safe runner `scripts/apply-tsk05-safely.sh`.
@@ -1133,7 +1133,7 @@ Remote push (`agent-push`), tag creation (`v0.1.0`), and GitHub release publicat
   - Push tag `v0.1.0` to trigger `.github/workflows/release.yml`.
   - Verify release build artifacts, checksums, and GitHub release publication.
 - [ ] T4: Physical target deck hardware validation:
-  - Connect to Pi Zero 2W (`pi-midori-neko`, `10.0.0.212`) when physical deck is assembled.
+  - Connect to Pi Zero 2W (`pi-midori-neko`, `192.0.2.10`) when physical deck is assembled.
   - Perform live hardware smoke test on physical display and CardKB keyboard.
 - [ ] T5: Post-release PR and branch merge:
   - Open pull request from `agent/2026-10-07-initial` to `main` and merge after CI passes.
@@ -1149,7 +1149,7 @@ Remote push (`agent-push`), tag creation (`v0.1.0`), and GitHub release publicat
 
 ### (a) What I have done
 - Resumed active orchestrator session following the Divine Directive and inspected authoritative specification and latest handoff records.
-- Verified target Pi Zero 2W (`pi-midori-neko`, `10.0.0.212`) status:
+- Verified target Pi Zero 2W (`pi-midori-neko`, `192.0.2.10`) status:
   - System online (uptime 11h42m, load 0.07, 207MB available RAM, 856MB swap available).
   - Storage verified: `/mnt/250GB-SSD` mounted on `/dev/sda` with 228GB free.
   - Telemetry verified: Battery at 12.42V (95% SoC, float), SoC temp 65.0°C, throttled 0x0.
@@ -1191,7 +1191,7 @@ First remote push (`agent-push`), release tag creation (`v0.1.0`), and publicati
   - Push tag `v0.1.0` to trigger `.github/workflows/release.yml`.
   - Verify release build artifacts, checksums, and GitHub release publication.
 - [ ] T4: Physical target deck hardware validation:
-  - Connect to Pi Zero 2W (`pi-midori-neko`, `10.0.0.212`) when physical deck is assembled.
+  - Connect to Pi Zero 2W (`pi-midori-neko`, `192.0.2.10`) when physical deck is assembled.
   - Perform live hardware smoke test on physical display and CardKB keyboard.
 - [ ] T5: Post-release PR and branch merge:
   - Open pull request from `agent/2026-10-07-initial` to `main` and merge after CI passes.

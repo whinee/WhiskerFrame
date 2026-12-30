@@ -26,7 +26,7 @@ if [ -f "${REPO_ROOT}/.env" ]; then
     source "${REPO_ROOT}/.env"
 fi
 
-PI_HOST="${PI_HOST:-10.0.0.212}"
+PI_HOST="${PI_HOST:-192.0.2.10}"
 PI_USER="${PI_USER:-root}"
 SSH_KEY="${DEFAULT_KEY_PATH:-${HOME}/.ssh/id_ed25519}"
 RESCUE_TIMEOUT_SECS=90

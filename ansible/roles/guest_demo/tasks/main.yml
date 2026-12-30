@@ -4,6 +4,17 @@
 # cgroup limits, 5s process reaper, ephemeral tmpfs home, and abuse test suite.
 
 # --- 1. User & Ephemeral Storage -------------------------------------------
+- name: Require a provisioned SHA-512 crypt hash for the guest account
+  ansible.builtin.assert:
+    that:
+      - guest_password_hash is defined
+      - guest_password_hash is string
+      - guest_password_hash | length > 0
+      - guest_password_hash.startswith('$6$')
+    fail_msg: "guest_password_hash must be supplied via Ansible Vault or --extra-vars as a SHA-512 crypt hash."
+    quiet: true
+  no_log: true
+
 - name: Ensure guest group exists
   ansible.builtin.group:
     name: "{{ guest_user }}"

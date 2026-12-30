@@ -1,7 +1,7 @@
 """
 Pi_Host connectivity and Python-environment verification (Req 6.1-6.3).
 
-Verifies that the Pi_Host at ``10.0.0.212`` has the components the Host_Library
+Verifies that the Pi_Host at ``192.0.2.10`` has the components the Host_Library
 and flashing tools need: ``python3``, ``pip``, and the ``pyserial`` package. The
 check is read-only and makes no changes to the Pi.
 
@@ -15,12 +15,13 @@ tested without a network or an SSH client:
   `verify_pi_environment`) that connects over SSH and runs read-only probes,
   feeding their results into the pure layer.
 
-The SSH private key is referenced by path only (``/home/lyra/.ssh/id_rsa``); its
+The SSH private key is referenced by path only (``~/.ssh/id_ed25519``); its
 contents are never read or logged by this module.
 """
 
 from __future__ import annotations
 
+import os
 import shlex
 import subprocess
 from typing import NamedTuple
@@ -50,13 +51,13 @@ __all__ = [
     "verify_pi_environment",
 ]
 
-PI_HOST: str = env("PI_HOST", "10.0.0.212")
+PI_HOST: str = env("PI_HOST", "192.0.2.10")
 """Address of the Pi_Host from ``.env`` (Req 6.1)."""
 
 PI_USER: str = env("PI_USER", "root")
 """SSH username from ``.env`` (Req 6.1)."""
 
-DEFAULT_KEY_PATH: str = env("DEFAULT_KEY_PATH", "/home/lyra/.ssh/id_rsa")
+DEFAULT_KEY_PATH: str = env("DEFAULT_KEY_PATH", os.path.expanduser("~/.ssh/id_ed25519"))
 """SSH private key path from ``.env`` (referenced by path only; never read)."""
 
 DEFAULT_VENV_PATH: str = env("DEFAULT_VENV_PATH", "/opt/cyd-display-link/pi/.venv")

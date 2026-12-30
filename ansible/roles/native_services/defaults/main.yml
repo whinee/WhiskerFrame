@@ -6,7 +6,7 @@
 # service carries a systemd MemoryMax= ceiling so no single service can run the
 # box into a thrash spiral. Data/state lives on the ext4 SSD to spare the SD card.
 
-ssd_mount_point: /mnt/storage
+ssd_mount_point: /mnt/250GB-SSD
 
 # --- Git: plain bare repositories served over SSH (no web forge) ----------
 # Deliberately NOT Forgejo/Gitea — a plain git+SSH remote is the lightest

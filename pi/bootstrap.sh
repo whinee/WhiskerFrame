@@ -10,7 +10,7 @@
 #   chmod +x bootstrap.sh && ./bootstrap.sh
 #
 # Or from your workstation over SSH (after copying the repo to the Pi):
-#   ssh -i /home/lyra/.ssh/id_rsa root@10.0.0.212 \
+#   ssh -i ~/.ssh/id_ed25519 root@192.0.2.10 \
 #       "cd /opt/cyd-display-link/pi && ./bootstrap.sh"
 
 set -euo pipefail

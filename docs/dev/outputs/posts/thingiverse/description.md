@@ -1,7 +1,5 @@
 # M5Stack CardKB Frame and Key-Top: Remix by Lyra Phasma
 
-Nyahalloooo~ Lyra here! Your favorite kittygirl hacker :3
-
 ## Modifications
 
 ### `CKB_119t-lyra-rev6*`
@@ -53,15 +51,4 @@ I would like to add more modifications to the original project so that it caters
 
 ---
 
-Please check out my links if you are interested in my projects!
-
-https://github.com/whinee
-
----
-
-I have been diagnosed with ADHD and Bipolar I and I need take three to four medications, three times a day. I would appreciate every cent that goes into funding these medications. Thank you!
-
-- https://coff.ee/lyraphasma
-- https://paypal.me/whinyaan
-- https://github.com/sponsors/whinee
-- https://ko-fi.com/whine
+Source repository: [whinee/WhiskerFrame](https://github.com/whinee/WhiskerFrame)
